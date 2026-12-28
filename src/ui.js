@@ -62,6 +62,7 @@ function html(webview,extensionUri){
  <button class="button start-primary" id="startPrimary" type="button" data-action="create">Create starter files</button>
  <p id="startNextStep" class="note start-next-step">Opens your README and Python file side by side.</p>
  <div class="start-quick-actions" aria-label="Assignment support">
+  <button class="button secondary" id="openPracticeExample" type="button" data-action="openPracticeExample">Open runnable example</button>
   <button class="button secondary" id="openGuide" type="button" data-action="guide">Read README</button>
   <button class="button secondary" id="coachToggle" type="button" data-action="toggleCoach" aria-expanded="false" aria-controls="coachPanel">I'm stuck</button>
  </div>

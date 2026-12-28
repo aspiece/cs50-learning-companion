@@ -1,5 +1,6 @@
 'use strict';
 const {createHash}=require('node:crypto');
+const examples=require('../content/practice-examples.json');
 const legacyGuideHashes=require('../content/legacy-guide-hashes.json');
 // This library is copied from aspiece/python-lab; it contains original, unsolved starters.
 global.window=global.window||{};
@@ -192,6 +193,15 @@ function guideForCodespace(a){
   '**Full instructions:** [Harvard CS50P problem, examples, and hints]('+a.url+').',
   'This is a student-friendly summary. Harvard’s page has the exact rules and special cases.','',
   ...(setup.length?['**Before you run**','',setup.join('\n\n'),'']:[]),
+  '## Practice with a different program','',
+  '**'+examples[a.slug].title+'** — '+examples[a.slug].objective,'',
+  'This is an independent practice example, not an answer to the CS50 assignment. Select **Open runnable example** in the Companion, or copy this code into a separate '+code(examples[a.slug].file)+' file outside your assignment folder.','',
+  ...(examples[a.slug].dependency?['Example dependency: '+code('python -m pip install '+examples[a.slug].dependency),'']:[]),
+  'From the example folder, run '+code(examples[a.slug].run)+'.','',
+  '\x60\x60\x60python',examples[a.slug].code,'\x60\x60\x60','',
+  'Expected output'+(examples[a.slug].file==='test_practice.py'?' (summary; timing varies)':'')+':','',
+  '\x60\x60\x60text',examples[a.slug].output,'\x60\x60\x60','',
+  '**Predict and modify:** '+examples[a.slug].challenge,'',
   '## Test your program','',
   ...bullet(tests),
   ...(testFile?[

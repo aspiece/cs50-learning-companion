@@ -5,6 +5,7 @@ const {list,get,guideForCodespace,submissionPath}=require('../src/core');
 
 const HEADINGS=[
  '## The problem',
+ '## Practice with a different program',
  '## Test your program',
  '## Need help? (optional)',
  '## Check and submit'
@@ -17,7 +18,10 @@ test('all 41 generated READMEs show the problem, testing, optional learning and 
   const a=get(item.id),readme=guideForCodespace(a);
   assert.deepEqual(readme.match(/^## .+$/gm),HEADINGS,item.id+' has the wrong sections');
   const wordCount=readme.trim().split(/\s+/).length;
-  assert.ok(wordCount<=550,item.id+' README has '+wordCount+' words');
+  assert.ok(wordCount<=850,item.id+' README has '+wordCount+' words');
+  assert.match(readme,/Open runnable example/);
+  assert.match(readme,/```python\n[\s\S]+?\n```/);
+  assert.match(readme,/Expected output/);
   assert.ok(readme.includes(a.url),item.id+' needs Harvard link');
   assert.match(readme,/CS50P submission status\]\(https:\/\/cs50\.me\/cs50p\)/,item.id+' needs official gradebook');
   assert.match(readme,/CS50P license \(CC BY-NC-SA 4\.0\)/,item.id+' needs Harvard attribution');

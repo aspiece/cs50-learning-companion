@@ -7,6 +7,7 @@ const {list,get,submissionPath,safeAssignment,guideForCodespace,isGeneratedGuide
 const {explainTerminalError}=require('./debugging');
 const {coachClues}=require('./coach-model');
 const updater=require('./updater');
+const {openPracticeExample}=require('./practice-example');
 const utf=s=>Buffer.from(s,'utf8');
 const shellQuote=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
 function root(){return vscode.workspace.workspaceFolders?.[0]?.uri;}
@@ -338,6 +339,7 @@ class Companion {
    switch(m.type){
     case 'create':await createStarter(a);await this.refresh();break;
     case 'reloadStarter':await reloadStarter(a);await this.refresh();break;
+    case 'openPracticeExample':await openPracticeExample(vscode,a);break;
     case 'openFiles':await openStarterFiles(a);break;
     case 'cs50Status':{
      await vscode.env.openExternal(vscode.Uri.parse(CS50_GRADEBOOK));break;

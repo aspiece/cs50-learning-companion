@@ -1,0 +1,412 @@
+{
+  "indoor": {
+    "title": "Inventory tag",
+    "objective": "upper creates a new string with capital letters.",
+    "code": "tag = 'safety gloves'\nprint(tag.upper())",
+    "output": "SAFETY GLOVES",
+    "challenge": "Try a different stock label.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "playback": {
+    "title": "Room label",
+    "objective": "replace changes every matching delimiter.",
+    "code": "room = 'C-214-West'\nprint(room.replace('-', '/'))",
+    "output": "C/214/West",
+    "challenge": "Try an identifier with two different separators.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "faces": {
+    "title": "Equipment status",
+    "objective": "Function returns edited text; chained replace calls change only specified tokens.",
+    "code": "def tidy(note):\n    return note.replace('[ok]', 'ready').replace('[hold]', 'waiting')\nprint(tidy('Lab A [ok], Lab B [hold]'))",
+    "output": "Lab A ready, Lab B waiting",
+    "challenge": "Try a note with neither token.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "einstein": {
+    "title": "Rectangular poster",
+    "objective": "Multiplication combines independent dimensions.",
+    "code": "length, width = 8, 3\nprint(length * width)",
+    "output": "24",
+    "challenge": "Calculate a second poster's area.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "tip": {
+    "title": "Temperature label",
+    "objective": "Remove a known prefix or suffix, convert text to float and return a value.",
+    "code": "def kilograms(label):\n    return float(label.removesuffix(' kg'))\ndef meters(label):\n    return float(label.removeprefix('m:'))\nprint(kilograms('7.5 kg'), meters('m:2'))",
+    "output": "7.5 2.0",
+    "challenge": "Use a decimal in both labels.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "deep": {
+    "title": "Attendance category",
+    "objective": "strip trims edges; casefold normalizes capitalization; membership checks allowed values.",
+    "code": "status = '  EXCUSED '.strip().casefold()\nprint('recorded' if status in {'present', 'excused'} else 'check roster')",
+    "output": "recorded",
+    "challenge": "Try an unknown category.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "bank": {
+    "title": "Workshop priority",
+    "objective": "Normalize text and choose the most specific prefix before general cases.",
+    "code": "def route(label):\n    label = label.strip().lower()\n    if label.startswith('lab-a'):\n        return 'east wing'\n    elif label.startswith('lab'):\n        return 'main wing'\n    return 'office'\nprint(route(' LAB-A 12 '))",
+    "output": "east wing",
+    "challenge": "Try a label that matches only the general prefix.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "extensions": {
+    "title": "Equipment prefixes",
+    "objective": "Normalize text and inspect the end with endswith; branches choose a category.",
+    "code": "def classify(tag):\n    tag = tag.strip().lower()\n    if tag.endswith('-new'):\n        return 'intake'\n    elif tag.endswith('-old'):\n        return 'archive'\n    return 'review'\nprint(classify('Chair-OLD '))",
+    "output": "archive",
+    "challenge": "Add an unrelated status suffix.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "interpreter": {
+    "title": "Stock transfer command",
+    "objective": "Split a command into three tokens, convert numeric values and branch on a command.",
+    "code": "start, action, size = '3 move 4'.split()\nstart, size = int(start), int(size)\nif action == 'move':\n    print(f'Position: {start + size}')\nelif action == 'reset':\n    print('Position: 0')",
+    "output": "Position: 7",
+    "challenge": "Change the command to reset.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "meal": {
+    "title": "Duration units",
+    "objective": "Split a measurement and convert two units; use a conditional range.",
+    "code": "def distance(raw):\n    feet, inches = raw.split(':')\n    return int(feet)*12 + int(inches)\nlength = distance('3:6')\nprint('long' if length > 36 else 'short')",
+    "output": "long",
+    "challenge": "Try a measurement exactly at the boundary.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "camel": {
+    "title": "Count letters",
+    "objective": "Inspect each character and build a transformed string incrementally.",
+    "code": "serial = 'Ab7Cd'\nresult = ''\nfor char in serial:\n    if char.isupper():\n        result += '*'\n    result += char\nprint(result)",
+    "output": "*Ab7*Cd",
+    "challenge": "Try an input with no uppercase letters.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "coke": {
+    "title": "Practice points",
+    "objective": "A while loop tracks a running quantity and ignores invalid contributions.",
+    "code": "pieces = iter([2, -1, 3, 4])\nloaded = 0\nwhile loaded < 8:\n    amount = next(pieces)\n    if amount > 0:\n        loaded += amount\nprint(f'{loaded} pieces loaded')",
+    "output": "9 pieces loaded",
+    "challenge": "Predict how many iterations happen.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "twttr": {
+    "title": "Serial digits",
+    "objective": "A helper loops over characters and builds a string using a predicate.",
+    "code": "def digits_only(label):\n    result = ''\n    for char in label:\n        if char.isdigit():\n            result += char\n    return result\nprint(digits_only('Q5-7B'))",
+    "output": "57",
+    "challenge": "Add a second character category to keep.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "plates": {
+    "title": "Shelf code",
+    "objective": "Combine character tests with length and inspect characters in a loop.",
+    "code": "def shelf_ok(code):\n    if not code.isalnum() or len(code) != 4:\n        return False\n    letters = 0\n    for char in code:\n        if char.isalpha():\n            letters += 1\n    return letters == 2\nprint(shelf_ok('A4B2'))",
+    "output": "True",
+    "challenge": "Try a code containing punctuation.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "nutrition": {
+    "title": "Toolbox lookup",
+    "objective": "Normalize a label and look it up in a dictionary with a fallback.",
+    "code": "sizes = {'wrench': '10 mm', 'socket': '12 mm'}\nitem = ' SOCKET '.strip().lower()\nprint(sizes.get(item, 'Not stocked'))",
+    "output": "12 mm",
+    "challenge": "Try an item that is missing.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "fuel": {
+    "title": "Measurement check",
+    "objective": "Retry invalid conversions using try/except, check a domain constraint and format a result.",
+    "code": "for raw in ['bad input', '4 2', '3.5 7.2']:\n    try:\n        before, after = map(float, raw.split())\n        if after < before:\n            raise ValueError('decrease')\n    except ValueError:\n        print('check measurements')\n        continue\n    print(f'{after - before:.1f} units gained')\n    break",
+    "output": "check measurements\ncheck measurements\n3.7 units gained",
+    "challenge": "Add another invalid measurement.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "taqueria": {
+    "title": "Material budget",
+    "objective": "Track totals across repeated input, using a dictionary and handling end of input.",
+    "code": "prices = {'wood': 7, 'screws': 3}\norders = iter(['wood', 'unknown', 'screws'])\ntotal = 0\nwhile True:\n    try:\n        name = next(orders).strip().lower()\n    except StopIteration:\n        break\n    total += prices.get(name, 0)\n    print(f'Budget: {total}')",
+    "output": "Budget: 7\nBudget: 7\nBudget: 10",
+    "challenge": "Replace the simulated iterator with your own list.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "grocery": {
+    "title": "Station tally",
+    "objective": "Count normalized labels in a dictionary, then display sorted results; catch exhausted input.",
+    "code": "labels = iter(['CAD', 'cnc', 'CAD'])\ncounts = {}\nwhile True:\n    try:\n        item = next(labels).strip().upper()\n    except StopIteration:\n        break\n    counts[item] = counts.get(item, 0) + 1\nfor item in sorted(counts):\n    print(item, counts[item])",
+    "output": "CAD 2\nCNC 1",
+    "challenge": "Try a label with leading spaces.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "outdated": {
+    "title": "Measurement labels",
+    "objective": "Parse either format, validate tokens, retry invalid data and format a normalized result.",
+    "code": "for raw in ['bad', 'A12', 'B 7']:\n    try:\n        if ' ' in raw:\n            aisle, number = raw.split()\n        else:\n            aisle, number = raw[0], raw[1:]\n        if aisle not in ['A', 'B'] or not 1 <= int(number) <= 20:\n            raise ValueError('invalid location')\n        print(f'{aisle}-{int(number):02}')\n    except (ValueError, IndexError):\n        print('check location')",
+    "output": "check location\nA-12\nB-07",
+    "challenge": "Try a shelf number outside the allowed range.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "emojize": {
+    "title": "Weather symbol library",
+    "objective": "A package can map a Unicode emoji to a descriptive alias.",
+    "code": "import emoji\nprint(emoji.demojize('☃️'))",
+    "output": ":snowman:",
+    "challenge": "Try another emoji; install emoji if needed.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "emoji"
+  },
+  "figlet": {
+    "title": "Heading width",
+    "objective": "Choose a font via the FIGlet object and render unrelated text; inspect command arguments.",
+    "code": "import sys\nfrom pyfiglet import Figlet\nfont = sys.argv[1] if len(sys.argv) > 1 else 'mini'\nif font in Figlet().getFonts():\n    result = Figlet(font=font).renderText('GCI')\n    print(bool(result.strip()))\nelse:\n    print('Unknown font')",
+    "output": "True",
+    "challenge": "Run with a valid different font, then an invalid one.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "pyfiglet"
+  },
+  "adieu": {
+    "title": "Subject list",
+    "objective": "Use the inflect package to choose singular or plural; build a list using append.",
+    "code": "import inflect\nwords = inflect.engine()\nlabels = []\nfor amount in [1, 3]:\n    labels.append(f'{amount} {words.plural(\"tool\", amount)}')\nprint('; '.join(labels))",
+    "output": "1 tool; 3 tools",
+    "challenge": "Try zero tools.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "inflect"
+  },
+  "game": {
+    "title": "Flashcard selection",
+    "objective": "Use random integers, a while loop, validation, and reproducible practice.",
+    "code": "import random\nrng = random.Random(1)\nreadings = iter(['bad', '3', '8'])\ntarget = rng.randint(5, 5)\nwhile True:\n    try:\n        reading = int(next(readings))\n    except ValueError:\n        print('invalid reading')\n        continue\n    if reading >= target:\n        print('threshold reached')\n        break\n    print('below threshold')",
+    "output": "invalid reading\nbelow threshold\nthreshold reached",
+    "challenge": "Change the threshold range and readings.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "professor": {
+    "title": "Shape practice difficulty",
+    "objective": "A helper chooses a random integer in a level-specific range; a fixed number of rounds uses a for loop.",
+    "code": "import random\nrng = random.Random(7)\ndef choose_load(level):\n    ranges = {1: (2, 4), 2: (6, 8)}\n    if level not in ranges:\n        raise ValueError('unknown level')\n    return rng.randint(*ranges[level])\nfor _ in range(3):\n    print(6 <= choose_load(2) <= 8)",
+    "output": "True\nTrue\nTrue",
+    "challenge": "Add another equipment level.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "bitcoin": {
+    "title": "Mock weather response",
+    "objective": "Use an offline mock of the requests Response interface: check HTTP status, parse JSON, and handle exceptions.",
+    "code": "import json\nimport requests\nresponse = requests.Response()\nresponse.status_code = 200\nresponse._content = b'{\"temperature\": 20}'  # synthetic response, no network\ntry:\n    response.raise_for_status()\n    print(response.json()['temperature'])\nexcept (requests.RequestException, ValueError, KeyError):\n    print('weather unavailable')",
+    "output": "20",
+    "challenge": "Change the synthetic status to 404; do not use an API key.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "requests"
+  },
+  "test_twttr": {
+    "title": "Initials extractor tests",
+    "objective": "Independent assertions cover expected, whitespace and empty-input behavior. Define a pytest test function; run the practice file with pytest.",
+    "code": "def initials(name):\n    return ''.join(part[0].upper() for part in name.split())\n\ndef test_practice():\n    assert initials('Ada Lovelace') == 'AL'\n    assert initials('  Grace  Hopper ') == 'GH'\n    assert initials('') == ''",
+    "output": "1 passed",
+    "challenge": "Add a single-word test.",
+    "run": "python -m pytest -q test_practice.py",
+    "file": "test_practice.py",
+    "dependency": "pytest"
+  },
+  "test_bank": {
+    "title": "Delivery rules tests",
+    "objective": "Threshold tests include the boundary and one value outside it. Define a pytest test function; run the practice file with pytest.",
+    "code": "def zone(distance):\n    return 'local' if distance <= 5 else 'outer'\n\ndef test_practice():\n    assert zone(5) == 'local'\n    assert zone(6) == 'outer'\n    assert zone(0) == 'local'",
+    "output": "1 passed",
+    "challenge": "Design a test for a negative distance.",
+    "run": "python -m pytest -q test_practice.py",
+    "file": "test_practice.py",
+    "dependency": "pytest"
+  },
+  "test_plates": {
+    "title": "Shelf validation tests",
+    "objective": "A valid and two invalid cases show why multiple tests matter. Define a pytest test function; run the practice file with pytest.",
+    "code": "def shelf(code):\n    return code.startswith('R-') and len(code) == 4\n\ndef test_practice():\n    assert shelf('R-12')\n    assert not shelf('S-12')\n    assert not shelf('R-123')",
+    "output": "1 passed",
+    "challenge": "Add a lower-case test.",
+    "run": "python -m pytest -q test_practice.py",
+    "file": "test_practice.py",
+    "dependency": "pytest"
+  },
+  "test_fuel": {
+    "title": "Speed bands tests",
+    "objective": "Assert normal behavior and explicitly check the raised exception. Define a pytest test function; run the practice file with pytest.",
+    "code": "import pytest\ndef band(speed):\n    if speed < 0:\n        raise ValueError('negative')\n    return 'slow' if speed < 10 else 'fast'\n\ndef test_practice():\n    assert band(9) == 'slow'\n    assert band(10) == 'fast'\n    with pytest.raises(ValueError):\n        band(-1)",
+    "output": "1 passed",
+    "challenge": "Test at zero.",
+    "run": "python -m pytest -q test_practice.py",
+    "file": "test_practice.py",
+    "dependency": "pytest"
+  },
+  "lines": {
+    "title": "Diary entries",
+    "objective": "Read a real temporary text file; iterate, strip whitespace, then count matching records.",
+    "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'notes.txt'\n    path.write_text('ready\\n\\nwaiting\\n')\n    with path.open() as file:\n        print(sum(bool(line.strip()) for line in file))",
+    "output": "2",
+    "challenge": "Add another blank or nonblank line.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "pizza": {
+    "title": "Workshop schedule",
+    "objective": "Read CSV headers and use tabulate to format a table.",
+    "code": "import csv\nfrom io import StringIO\nfrom tabulate import tabulate\nreader = csv.DictReader(StringIO('room,topic\\nA,CAD\\nB,Python\\n'))\nprint(tabulate(list(reader), headers='keys', tablefmt='plain'))",
+    "output": "room    topic\nA       CAD\nB       Python",
+    "challenge": "Add another row and a header.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "tabulate"
+  },
+  "scourgify": {
+    "title": "Temperature CSV transform",
+    "objective": "DictReader and writer convert structured records while retaining a header.",
+    "code": "import csv\nfrom io import StringIO\nsource = StringIO('lab,celsius\\nA,20\\n')\nout = StringIO()\nwriter = csv.writer(out, lineterminator='\\n')\nwriter.writerow(['lab','fahrenheit'])\nfor row in csv.DictReader(source):\n    writer.writerow([row['lab'], float(row['celsius']) * 9/5 + 32])\nprint(out.getvalue(), end='')",
+    "output": "lab,fahrenheit\nA,68.0",
+    "challenge": "Add a negative temperature.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "shirt": {
+    "title": "Original image watermark",
+    "objective": "Fit an image to a specified size, paste a small synthetic overlay and save to memory.",
+    "code": "from io import BytesIO\nfrom PIL import Image, ImageOps\nphoto = Image.new('RGB', (120, 80), 'white')\nresult = ImageOps.fit(photo, (60, 40))\nlabel = Image.new('RGB', (5, 5), 'black')\nresult.paste(label, (2, 2))\nout = BytesIO()\nresult.save(out, format='PNG')\nprint(result.size)",
+    "output": "(60, 40)",
+    "challenge": "Change the overlay position and target size.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "Pillow"
+  },
+  "numb3rs": {
+    "title": "Equipment serial pattern",
+    "objective": "fullmatch requires the whole string to fit the pattern.",
+    "code": "import re\nprint(bool(re.fullmatch(r'LAB-[A-Z]{2}-[0-9]{3}', 'LAB-XY-204')))",
+    "output": "True",
+    "challenge": "Try a two-digit ending.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "watch": {
+    "title": "Extract page title",
+    "objective": "The group captures text between known tags. Real HTML needs a parser.",
+    "code": "import re\nhtml = '<head><title>Workshop</title></head>'\nmatch = re.search(r'<title>([^<]+)</title>', html)\nprint(match.group(1) if match else 'No title')",
+    "output": "Workshop",
+    "challenge": "Try HTML without a title.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "working": {
+    "title": "Parse duration",
+    "objective": "Regex groups extract duration fields, then integer arithmetic combines them.",
+    "code": "import re\nmatch = re.fullmatch(r'(\\d+)h (\\d+)m', '2h 15m')\nprint(int(match[1])*60 + int(match[2]) if match else 'invalid')",
+    "output": "135",
+    "challenge": "Try a malformed duration.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "um": {
+    "title": "Extract color tags",
+    "objective": "Groups capture both tag and number; boundaries avoid partial words.",
+    "code": "import re\ntext = 'blue:12 green:4 invalid'\nprint(re.findall(r'\\b([a-z]+):(\\d+)\\b', text))",
+    "output": "[('blue', '12'), ('green', '4')]",
+    "challenge": "Try mixed punctuation before a tag.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "response": {
+    "title": "Web URL check",
+    "objective": "Use a validation library to check a URL, not just its string prefix.",
+    "code": "import validators\nprint(bool(validators.url('https://example.org/club')))\nprint(bool(validators.url('not a web address')))",
+    "output": "True\nFalse",
+    "challenge": "Try a URL with no scheme.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "validators"
+  },
+  "seasons": {
+    "title": "Weekdays until deadline",
+    "objective": "Use date arithmetic and convert a number to words using inflect.",
+    "code": "from datetime import date\nimport inflect\nstart = date.fromisoformat('2026-01-05')\nend = date.fromisoformat('2026-01-12')\nprint(inflect.engine().number_to_words((end-start).days))",
+    "output": "seven",
+    "challenge": "Change the dates to cross a month boundary.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "inflect"
+  },
+  "jar": {
+    "title": "Inventory item class",
+    "objective": "A class exposes a read-only property and validates changes with an exception.",
+    "code": "class Lamp:\n    def __init__(self):\n        self._brightness = 0\n    @property\n    def brightness(self):\n        return self._brightness\n    def set_brightness(self, amount):\n        if not 0 <= amount <= 100:\n            raise ValueError('out of range')\n        self._brightness = amount\nlamp = Lamp()\nlamp.set_brightness(60)\nprint(lamp.brightness)",
+    "output": "60",
+    "challenge": "Try an invalid brightness and handle the exception.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": null
+  },
+  "shirtificate": {
+    "title": "Original workshop PDF",
+    "objective": "Subclass FPDF, add a page and insert text; use a memory output rather than an assignment file.",
+    "code": "from fpdf import FPDF\nclass Agenda(FPDF):\n    def header(self):\n        self.set_font('Helvetica', size=14)\n        self.cell(0, 10, text='Workshop agenda')\n        self.ln()\npdf = Agenda()\npdf.add_page()\npdf.set_font('Helvetica', size=10)\npdf.cell(0, 8, text='9 AM - Introduction')\nprint(bytes(pdf.output()).startswith(b'%PDF'))",
+    "output": "True",
+    "challenge": "Add a second agenda item.",
+    "file": "practice.py",
+    "run": "python practice.py",
+    "dependency": "fpdf2"
+  }
+}
