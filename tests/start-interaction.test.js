@@ -300,3 +300,17 @@ test('Reload starter code is available for existing folders and sends its explic
  h.sendState({folderExists:true,entryExists:false,guideExists:false});
  assert.equal(h.get('reloadStarter').disabled,false,'Allow recovery of a missing starter');
 });
+
+
+test('optional practice button sends the displayed assignment ID and leaves primary action unchanged',()=>{
+ const h=harness();
+ h.sendState();
+ h.click('openPracticeExample');
+ assert.equal(h.messages.at(-1).type,'openPracticeExample');
+ assert.equal(h.messages.at(-1).assignmentId,'cs50p-0-indoor');
+ assert.equal(h.get('startPrimary').dataset.action,'create');
+ h.sendState({folderExists:true,entryExists:true,guideExists:true,id:'cs50p-2-coke'});
+ h.click('openPracticeExample');
+ assert.equal(h.messages.at(-1).assignmentId,'cs50p-2-coke');
+ assert.equal(h.get('startPrimary').dataset.action,'openFiles');
+});

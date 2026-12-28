@@ -339,7 +339,11 @@ class Companion {
    switch(m.type){
     case 'create':await createStarter(a);await this.refresh();break;
     case 'reloadStarter':await reloadStarter(a);await this.refresh();break;
-    case 'openPracticeExample':await openPracticeExample(vscode,a);break;
+    case 'openPracticeExample':{
+     if(!list().some(item=>item.id===m.assignmentId))return;
+     const practiceAssignment=get(m.assignmentId);
+     await openPracticeExample(vscode,practiceAssignment);break;
+    }
     case 'openFiles':await openStarterFiles(a);break;
     case 'cs50Status':{
      await vscode.env.openExternal(vscode.Uri.parse(CS50_GRADEBOOK));break;

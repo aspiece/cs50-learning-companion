@@ -261,6 +261,10 @@
     post(b.dataset.action,{assignmentId:state.assignment.id,requestId});
     return;
    }
+   if(b.dataset.action==='openPracticeExample'){
+    post('openPracticeExample',{assignmentId:state.assignment.id});
+    return;
+   }
    if(b.dataset.action==='run'||b.dataset.action==='test'){
     $('errorAdvice').hidden=true;
     $('testTerminalStatus').textContent='Opening a Codespaces terminal…';

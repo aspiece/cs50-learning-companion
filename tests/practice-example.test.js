@@ -35,3 +35,14 @@ test('explicit practice open writes outside the assignment and preserves edits',
  assert.equal(files.get('/school/indoor/indoor.py'),'student work');
  assert.equal(opened.length,2);
 });
+
+test('all generated examples can be deliberately opened in separate paths',async()=>{
+ const files=new Map(), opened=[];
+ const missing=()=>Object.assign(new Error('missing'),{code:'FileNotFound'});
+ const vscode={workspace:{workspaceFolders:[{uri:'/school'}],fs:{createDirectory:async()=>{},stat:async p=>{if(!files.has(p))throw missing();},writeFile:async(p,b)=>files.set(p,b.toString()),rename:async(src,dest)=>{assert.ok(!files.has(dest));files.set(dest,files.get(src));files.delete(src);},delete:async p=>files.delete(p)}},Uri:{joinPath:path.join},ViewColumn:{Two:2},window:{showTextDocument:async p=>opened.push(p),showInformationMessage:()=>{},showWarningMessage:()=>{}}};
+ assert.equal(files.size,0);
+ for(const item of list()){
+  const a=get(item.id),e=examples[a.slug];assert.equal(await openPracticeExample(vscode,a),true);assert.equal(files.get('/school/cs50-practice-examples/'+a.slug+'/'+e.file),e.code+'\n');
+ }
+ assert.equal(files.size,41);assert.equal(opened.length,41);
+});

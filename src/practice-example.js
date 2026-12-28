@@ -18,7 +18,8 @@ async function openPracticeExample(vscode,a){
  let temp;
  try{
   await fs.createDirectory(dir);
-  if(!await exists(target)){
+  const openedUnsaved=(vscode.workspace.textDocuments||[]).some(doc=>doc.isDirty&&String(doc.uri)===String(target));
+  if(!openedUnsaved&&!await exists(target)){
    temp=join(dir,'.practice-'+randomUUID()+'.tmp');
    await fs.writeFile(temp,Buffer.from(entry.code+'\n','utf8'));
    try{await fs.rename(temp,target,{overwrite:false});temp=null;}
