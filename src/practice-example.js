@@ -26,7 +26,7 @@ async function openPracticeExample(vscode,a){
    catch(e){if(!await exists(target))throw e;}
   }
   await vscode.window.showTextDocument(target,{viewColumn:vscode.ViewColumn.Two,preview:false});
-  vscode.window.showInformationMessage('Practice example opened. In cs50-practice-examples/'+a.slug+', run '+entry.run+'. Your assignment is unchanged.');
+  vscode.window.showInformationMessage('Practice example opened. From the workspace root: cd cs50-practice-examples/'+a.slug+' then '+entry.run+'. Your assignment is unchanged.');
   return true;
  }catch(e){
   vscode.window.showWarningMessage('Could not open the practice example: '+String(e.message||e));return false;

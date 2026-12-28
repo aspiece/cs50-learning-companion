@@ -1,113 +1,124 @@
 {
   "indoor": {
     "title": "Inventory tag",
-    "objective": "upper creates a new string with capital letters.",
-    "code": "tag = 'safety gloves'\nprint(tag.upper())",
-    "output": "SAFETY GLOVES",
+    "objective": "Input returns text; upper makes a new string in uppercase.",
+    "code": "tag = input('Supply label: ')\nprint(tag.upper())",
+    "output": "Supply label: SAFETY GLOVES",
     "challenge": "Try a different stock label.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "safety gloves"
   },
   "playback": {
     "title": "Room label",
-    "objective": "replace changes every matching delimiter.",
-    "code": "room = 'C-214-West'\nprint(room.replace('-', '/'))",
-    "output": "C/214/West",
+    "objective": "Input returns text; replace changes every matching delimiter.",
+    "code": "room = input('Room label: ')\nprint(room.replace('-', '/'))",
+    "output": "Room label: C/214/West",
     "challenge": "Try an identifier with two different separators.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "C-214-West"
   },
   "faces": {
     "title": "Equipment status",
-    "objective": "Function returns edited text; chained replace calls change only specified tokens.",
-    "code": "def tidy(note):\n    return note.replace('[ok]', 'ready').replace('[hold]', 'waiting')\nprint(tidy('Lab A [ok], Lab B [hold]'))",
-    "output": "Lab A ready, Lab B waiting",
+    "objective": "Input supplies text to a helper that returns edited text; chained replace changes only specified tokens.",
+    "code": "def tidy(note):\n    return note.replace('[ok]', 'ready').replace('[hold]', 'waiting')\nprint(tidy(input('Lab note: ')))",
+    "output": "Lab note: Lab A ready, Lab B waiting",
     "challenge": "Try a note with neither token.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "Lab A [ok], Lab B [hold]"
   },
   "einstein": {
     "title": "Rectangular poster",
-    "objective": "Multiplication combines independent dimensions.",
-    "code": "length, width = 8, 3\nprint(length * width)",
-    "output": "24",
+    "objective": "Convert numeric input with int, multiply independent dimensions, and print a calculated value.",
+    "code": "length = int(input('Length: '))\nwidth = int(input('Width: '))\nprint(length * width)",
+    "output": "Length: Width: 24",
     "challenge": "Calculate a second poster's area.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "8\n3"
   },
   "tip": {
     "title": "Temperature label",
-    "objective": "Remove a known prefix or suffix, convert text to float and return a value.",
-    "code": "def kilograms(label):\n    return float(label.removesuffix(' kg'))\ndef meters(label):\n    return float(label.removeprefix('m:'))\nprint(kilograms('7.5 kg'), meters('m:2'))",
-    "output": "7.5 2.0",
+    "objective": "Read text, remove a known prefix or suffix, convert to float using helpers, and display formatted totals.",
+    "code": "def kilograms(label):\n    return float(label.removesuffix(' kg'))\ndef meters(label):\n    return float(label.removeprefix('m:'))\nweight = kilograms(input('Package weight: '))\nlength = meters(input('Package length: '))\nprint(f'{weight:.1f} kg, {length:.1f} m')",
+    "output": "Package weight: Package length: 7.5 kg, 2.0 m",
     "challenge": "Use a decimal in both labels.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "7.5 kg\nm:2"
   },
   "deep": {
     "title": "Attendance category",
-    "objective": "strip trims edges; casefold normalizes capitalization; membership checks allowed values.",
-    "code": "status = '  EXCUSED '.strip().casefold()\nprint('recorded' if status in {'present', 'excused'} else 'check roster')",
-    "output": "recorded",
+    "objective": "Input, strip, casefold, membership and conditionals normalize user text.",
+    "code": "status = input('Attendance status: ').strip().casefold()\nprint('recorded' if status in {'present', 'excused'} else 'check roster')",
+    "output": "Attendance status: recorded",
     "challenge": "Try an unknown category.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "  EXCUSED "
   },
   "bank": {
     "title": "Workshop priority",
-    "objective": "Normalize text and choose the most specific prefix before general cases.",
-    "code": "def route(label):\n    label = label.strip().lower()\n    if label.startswith('lab-a'):\n        return 'east wing'\n    elif label.startswith('lab'):\n        return 'main wing'\n    return 'office'\nprint(route(' LAB-A 12 '))",
-    "output": "east wing",
+    "objective": "Read and normalize text; choose the most specific prefix before general cases.",
+    "code": "def route(label):\n    label = label.strip().lower()\n    if label.startswith('lab-a'):\n        return 'east wing'\n    elif label.startswith('lab'):\n        return 'main wing'\n    return 'office'\nprint(route(input('Equipment route: ')))",
+    "output": "Equipment route: east wing",
     "challenge": "Try a label that matches only the general prefix.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": " LAB-A 12 "
   },
   "extensions": {
     "title": "Equipment prefixes",
-    "objective": "Normalize text and inspect the end with endswith; branches choose a category.",
-    "code": "def classify(tag):\n    tag = tag.strip().lower()\n    if tag.endswith('-new'):\n        return 'intake'\n    elif tag.endswith('-old'):\n        return 'archive'\n    return 'review'\nprint(classify('Chair-OLD '))",
-    "output": "archive",
+    "objective": "Read and normalize text; inspect the end with endswith and branch by category.",
+    "code": "def classify(tag):\n    tag = tag.strip().lower()\n    if tag.endswith('-new'):\n        return 'intake'\n    elif tag.endswith('-old'):\n        return 'archive'\n    return 'review'\nprint(classify(input('Asset label: ')))",
+    "output": "Asset label: archive",
     "challenge": "Add an unrelated status suffix.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "Chair-OLD "
   },
   "interpreter": {
     "title": "Stock transfer command",
-    "objective": "Split a command into three tokens, convert numeric values and branch on a command.",
-    "code": "start, action, size = '3 move 4'.split()\nstart, size = int(start), int(size)\nif action == 'move':\n    print(f'Position: {start + size}')\nelif action == 'reset':\n    print('Position: 0')",
-    "output": "Position: 7",
+    "objective": "Split input into three tokens, convert numeric values and branch on a command.",
+    "code": "start, action, size = input('Command: ').split()\nstart, size = int(start), int(size)\nif action == 'move':\n    print(f'Position: {start + size}')\nelif action == 'reset':\n    print('Position: 0')",
+    "output": "Command: Position: 7",
     "challenge": "Change the command to reset.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "3 move 4"
   },
   "meal": {
     "title": "Duration units",
-    "objective": "Split a measurement and convert two units; use a conditional range.",
-    "code": "def distance(raw):\n    feet, inches = raw.split(':')\n    return int(feet)*12 + int(inches)\nlength = distance('3:6')\nprint('long' if length > 36 else 'short')",
-    "output": "long",
+    "objective": "Split a measurement from input and convert two units; use a conditional range.",
+    "code": "def distance(raw):\n    feet, inches = raw.split(':')\n    return int(feet)*12 + int(inches)\nlength = distance(input('Length in feet:inches: '))\nprint('long' if length > 36 else 'short')",
+    "output": "Length in feet:inches: long",
     "challenge": "Try a measurement exactly at the boundary.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "3:6"
   },
   "camel": {
     "title": "Count letters",
-    "objective": "Inspect each character and build a transformed string incrementally.",
-    "code": "serial = 'Ab7Cd'\nresult = ''\nfor char in serial:\n    if char.isupper():\n        result += '*'\n    result += char\nprint(result)",
-    "output": "*Ab7*Cd",
+    "objective": "Read a label, inspect each character, and build a transformed string.",
+    "code": "serial = input('Serial: ')\nresult = ''\nfor char in serial:\n    if char.isupper():\n        result += '*'\n    result += char\nprint(result)",
+    "output": "Serial: *Ab7*Cd",
     "challenge": "Try an input with no uppercase letters.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "Ab7Cd"
   },
   "coke": {
     "title": "Practice points",
@@ -121,33 +132,36 @@
   },
   "twttr": {
     "title": "Serial digits",
-    "objective": "A helper loops over characters and builds a string using a predicate.",
-    "code": "def digits_only(label):\n    result = ''\n    for char in label:\n        if char.isdigit():\n            result += char\n    return result\nprint(digits_only('Q5-7B'))",
-    "output": "57",
+    "objective": "Input and a helper loop over characters to build a new string using a predicate.",
+    "code": "def digits_only(label):\n    result = ''\n    for char in label:\n        if char.isdigit():\n            result += char\n    return result\nprint(digits_only(input('Equipment label: ')))",
+    "output": "Equipment label: 57",
     "challenge": "Add a second character category to keep.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "Q5-7B"
   },
   "plates": {
     "title": "Shelf code",
-    "objective": "Combine character tests with length and inspect characters in a loop.",
-    "code": "def shelf_ok(code):\n    if not code.isalnum() or len(code) != 4:\n        return False\n    letters = 0\n    for char in code:\n        if char.isalpha():\n            letters += 1\n    return letters == 2\nprint(shelf_ok('A4B2'))",
-    "output": "True",
+    "objective": "Read input and combine character tests with length; inspect characters in a loop.",
+    "code": "def shelf_ok(code):\n    if not code.isalnum() or len(code) != 4:\n        return False\n    letters = 0\n    for char in code:\n        if char.isalpha():\n            letters += 1\n    return letters == 2\nprint(shelf_ok(input('Shelf code: ')))",
+    "output": "Shelf code: True",
     "challenge": "Try a code containing punctuation.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": "A4B2"
   },
   "nutrition": {
     "title": "Toolbox lookup",
-    "objective": "Normalize a label and look it up in a dictionary with a fallback.",
-    "code": "sizes = {'wrench': '10 mm', 'socket': '12 mm'}\nitem = ' SOCKET '.strip().lower()\nprint(sizes.get(item, 'Not stocked'))",
-    "output": "12 mm",
+    "objective": "Read and normalize a label and look it up in a dictionary with a fallback.",
+    "code": "sizes = {'wrench': '10 mm', 'socket': '12 mm'}\nitem = input('Tool: ').strip().lower()\nprint(sizes.get(item, 'Not stocked'))",
+    "output": "Tool: 12 mm",
     "challenge": "Try an item that is missing.",
     "file": "practice.py",
     "run": "python practice.py",
-    "dependency": null
+    "dependency": null,
+    "input": " SOCKET "
   },
   "fuel": {
     "title": "Measurement check",
@@ -291,33 +305,42 @@
   },
   "lines": {
     "title": "Diary entries",
-    "objective": "Read a real temporary text file; iterate, strip whitespace, then count matching records.",
-    "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'notes.txt'\n    path.write_text('ready\\n\\nwaiting\\n')\n    with path.open() as file:\n        print(sum(bool(line.strip()) for line in file))",
+    "objective": "Read a command-line argument, create a synthetic text file in a temporary directory, and count matching records; handle missing files.",
+    "code": "import sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nword = sys.argv[1] if len(sys.argv) > 1 else 'ready'\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'notes.txt'\n    path.write_text('ready\\n\\nwaiting\\nready\\n')\n    try:\n        with path.open() as file:\n            print(sum(line.strip() == word for line in file))\n    except OSError:\n        print('Unable to read notes')",
     "output": "2",
-    "challenge": "Add another blank or nonblank line.",
+    "challenge": "Run with waiting instead of ready.",
     "file": "practice.py",
-    "run": "python practice.py",
-    "dependency": null
+    "run": "python practice.py ready",
+    "dependency": null,
+    "args": [
+      "ready"
+    ]
   },
   "pizza": {
     "title": "Workshop schedule",
-    "objective": "Read CSV headers and use tabulate to format a table.",
-    "code": "import csv\nfrom io import StringIO\nfrom tabulate import tabulate\nreader = csv.DictReader(StringIO('room,topic\\nA,CAD\\nB,Python\\n'))\nprint(tabulate(list(reader), headers='keys', tablefmt='plain'))",
+    "objective": "Read a temporary CSV file with DictReader, choose a display format from command-line arguments and use tabulate.",
+    "code": "import csv\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom tabulate import tabulate\nstyle = sys.argv[1] if len(sys.argv) > 1 else 'plain'\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'topics.csv'\n    path.write_text('room,topic\\nA,CAD\\nB,Python\\n')\n    with path.open(newline='') as file:\n        rows = list(csv.DictReader(file))\n        print(tabulate(rows, headers='keys', tablefmt=style))",
     "output": "room    topic\nA       CAD\nB       Python",
     "challenge": "Add another row and a header.",
     "file": "practice.py",
-    "run": "python practice.py",
-    "dependency": "tabulate"
+    "run": "python practice.py plain",
+    "dependency": "tabulate",
+    "args": [
+      "plain"
+    ]
   },
   "scourgify": {
     "title": "Temperature CSV transform",
-    "objective": "DictReader and writer convert structured records while retaining a header.",
-    "code": "import csv\nfrom io import StringIO\nsource = StringIO('lab,celsius\\nA,20\\n')\nout = StringIO()\nwriter = csv.writer(out, lineterminator='\\n')\nwriter.writerow(['lab','fahrenheit'])\nfor row in csv.DictReader(source):\n    writer.writerow([row['lab'], float(row['celsius']) * 9/5 + 32])\nprint(out.getvalue(), end='')",
-    "output": "lab,fahrenheit\nA,68.0",
-    "challenge": "Add a negative temperature.",
+    "objective": "Read a synthetic source CSV; use a writer with named headers to create a second CSV, selecting a conversion from a command-line argument.",
+    "code": "import csv\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nunit = sys.argv[1] if len(sys.argv) > 1 else 'F'\nwith TemporaryDirectory() as folder:\n    source = Path(folder) / 'readings.csv'\n    dest = Path(folder) / 'converted.csv'\n    source.write_text('lab,celsius\\nA,20\\n')\n    with source.open(newline='') as inp, dest.open('w', newline='') as out:\n        writer = csv.DictWriter(out, fieldnames=['lab','reading'], lineterminator='\\n')\n        writer.writeheader()\n        for row in csv.DictReader(inp):\n            value = float(row['celsius'])\n            writer.writerow({'lab':row['lab'],'reading':value*9/5+32 if unit=='F' else value})\n    print(dest.read_text(),end='')",
+    "output": "lab,reading\nA,68.0",
+    "challenge": "Run with C to keep the original units.",
     "file": "practice.py",
-    "run": "python practice.py",
-    "dependency": null
+    "run": "python practice.py F",
+    "dependency": null,
+    "args": [
+      "F"
+    ]
   },
   "shirt": {
     "title": "Original image watermark",

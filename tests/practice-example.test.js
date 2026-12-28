@@ -11,6 +11,7 @@ test('every generated README contains its own runnable example and remains hash-
   const a=get(item.id),e=examples[a.slug],readme=guideForCodespace(a);
   assert.ok(e.code&&e.output&&e.challenge&&e.run&&e.file);
   assert.ok(readme.includes(e.code)&&readme.includes(e.output)&&readme.includes(e.run),a.id);
+  if(e.input!==undefined){assert.ok(readme.includes('Sample input'));assert.ok(readme.includes(e.input));}
   assert.ok(isGeneratedGuide(a,readme));
   assert.ok(!isGeneratedGuide(a,readme+'student edit'));
  }
@@ -45,4 +46,21 @@ test('all generated examples can be deliberately opened in separate paths',async
   const a=get(item.id),e=examples[a.slug];assert.equal(await openPracticeExample(vscode,a),true);assert.equal(files.get('/school/cs50-practice-examples/'+a.slug+'/'+e.file),e.code+'\n');
  }
  assert.equal(files.size,41);assert.equal(opened.length,41);
+});
+
+
+test('late filesystem results cannot post stale assignment state',async()=>{
+ const fs=require('node:fs');
+ const source=fs.readFileSync(require('node:path').join(__dirname,'../src/extension.js'),'utf8');
+ const start=source.indexOf(' async refresh(){'),end=source.indexOf('\n async term(',start);
+ const posted=[];let release;
+ const first=new Promise(resolve=>{release=resolve;});
+ const refresh=Function('get','teachingGuide','root','join','exists','assignmentCommands','coachClues','list','version','return ({'+source.slice(start,end)+'}).refresh')(
+  get,()=>({}),()=>'/school',path.join,p=>p.endsWith('/indoor')?first:Promise.resolve(false),()=>({}),()=>[],list,'0.9.9');
+ const companion={id:'cs50p-0-indoor',view:{webview:{postMessage:async msg=>posted.push(msg)}}};
+ const old=refresh.call(companion);
+ companion.id='cs50p-2-coke';
+ await refresh.call(companion);
+ release(false);await old;
+ assert.equal(posted.length,1);assert.equal(posted[0].assignment.id,'cs50p-2-coke');
 });
