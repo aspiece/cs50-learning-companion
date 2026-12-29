@@ -167,13 +167,14 @@ function guideForCodespace(a){
  const thought=details.thought?['**Think about it:** '+details.thought,'']:[];
  const helpLevel=a.set<=1?'Getting started':a.set<=3?'Build the algorithm':a.set<=5?'Use the required interfaces':'Plan independently';
  const starterGuidance={
-  'cs50p-5-test_fuel':'Test both returned values and the exceptions the two functions must raise.',
+  'cs50p-5-test_fuel':'Test convert() return values and its ValueError/ZeroDivisionError cases. Separately test the strings returned by gauge().',
   'cs50p-7-working':'Keep convert(s) as the required interface. Any additional helper is your choice.',
   'cs50p-8-seasons':'Harvard requires at least one function besides main(). Choose its name and test it in test_seasons.py.',
   'cs50p-8-jar':'Use the exact Jar methods and parameter names shown on Harvard\'s page. CS50 supplies test_str; keep that example and complete the other tests.',
   'cs50p-2-nutrition':'Your teacher has supplied all 20 fruits in the calories dictionary. Write the input, case handling, lookup, and output yourself.',
   'cs50p-8-shirtificate':'A PDF subclass and header override are optional design choices, not requirements.'
  };
+ const minimumTests={test_twttr:1,test_bank:3,test_plates:4,test_fuel:2};
  const startHint=a.set<=1?'The starter includes a first action. TODOs are intentionally unfinished for you to complete. Make one small change.':
   a.set<=3?'TODOs are intentionally unfinished. Plan the loop or condition before writing it.':
   a.set<=5?'Keep the required function signatures. The TODOs are for you to complete.':
@@ -199,22 +200,26 @@ function guideForCodespace(a){
   ...(examples[a.slug].dependency?['Example dependency: '+code('python -m pip install '+examples[a.slug].dependency),'']:[]),
   'In Explorer, right-click the practice folder and choose **Open in Integrated Terminal**. Run '+code(examples[a.slug].run)+'.','',
   '\x60\x60\x60python',examples[a.slug].code,'\x60\x60\x60','',
-  ...(examples[a.slug].input!==undefined?['Sample input (type each line and press Enter):','','\x60\x60\x60text',examples[a.slug].input,'\x60\x60\x60','','The output below shows the program’s printed text and prompts, not the input you type. Your terminal may echo each input on its own line.','']:[]),
-  'Expected output'+(a.set===5?' (summary; timing varies)':'')+':','',
-  '\x60\x60\x60text',examples[a.slug].output,'\x60\x60\x60','',
-  '**Predict and modify:** Predict the result first. '+examples[a.slug].challenge,'',
+  ...(examples[a.slug].transcript?[
+   'Expected output (terminal session): Sample input is shown after each prompt. Type it, then press Enter.'+(examples[a.slug].eof?' At the final empty prompt, press Ctrl+D; do not type “[Ctrl+D]”.':''),'',
+   '\x60\x60\x60text',examples[a.slug].transcript,'\x60\x60\x60',''
+  ]:[
+   'Expected output'+(a.set===5?' (summary; timing varies)':'')+':','',
+   '\x60\x60\x60text',examples[a.slug].output,'\x60\x60\x60',''
+  ]),
+  '**Predict and modify:** Predict the result first. '+examples[a.slug].challenge+' Which idea can you reuse in your own assignment?','',
   '**Return to your assignment:** Choose **Start → Continue coding**, then use **Test → Run Python** (or **Run pytest**). Never submit a practice file.','',
   '## Test your program','',
   ...bullet(tests),
+  ...(minimumTests[a.slug]?['- Harvard requires at least '+minimumTests[a.slug]+' named '+code('test_...')+' test function'+(minimumTests[a.slug]===1?'':'s')+' in your assignment. The practice example has one function.']:[]),
   ...(testFile?[
    '- In '+code(testFile)+', replace each '+code('pytest.skip(...)')+' with a meaningful '+code('assert')+' or '+code('pytest.raises(...)')+' check.',
    '- A skipped test does not show that the code is correct. Include a normal case, a boundary case, and an invalid case when appropriate.'
   ]:[]),'',
-  'Try an ordinary input and one unusual input. Compare the result with Harvard’s examples.','',
+  'Compare your results with Harvard’s examples.','',
   '## Need help? (optional)','',
   ...(codehs?['- [CodeHS: '+codehs.title+']('+codehs.url+') — a related Python lesson overview.']:[]),
   ...(cs50Video?['- [CS50P short: '+cs50Video.title+']('+cs50Video.url+') — an official concept lesson.']:[]),
-  '- [Harvard’s full problem page]('+a.url+') — official instructions, any provided hints, and demo.',
   '- Choose **I’m stuck** in the Companion for a clue about this problem.','',
   '## Check and submit','',
   'These commands are for the assignment folder '+code(a.slug)+', not the separate practice folder.',
@@ -224,7 +229,7 @@ function guideForCodespace(a){
   'Submit: '+code(submit)+'.',
   'Read any errors, make one change, and test again.','',
   '**[Check my official CS50P submission status]('+CS50_GRADEBOOK+')** — sign in with the GitHub account you used for CS50.',
-  'The Companion cannot read your gradebook or confirm your submission.',
+  'The Companion cannot confirm your gradebook result.',
   'Only send the files Harvard requests. Leave out this guide and any old Learning Journal.','',
   '*Based on Harvard CS50P problem specifications. Summary and support text adapted for GCI students; [Harvard CS50P license (CC BY-NC-SA 4.0)](https://cs50.harvard.edu/python/license/). This is not an official Harvard publication.*',
   ''
