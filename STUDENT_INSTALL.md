@@ -40,8 +40,10 @@ You should see version **0.9.7** or a newer version.
 ## Complete a problem
 
 1. **Start.** Choose a CS50P problem and select **Create starter files** or **Continue coding**. Read the README on the left and write your code on the right. If Harvard lists required files, put them in the assignment folder.
-2. **Test.** Run your code and compare its output with the examples in your README. Use **Run check50** for CS50’s checks and **Run style50** for formatting. Open **Debug one thing** and paste an error or choose **Use copied output** for a clue.
+2. **Test.** Run your assignment and compare its output with the test ideas in your README’s **Test your program** section. Use **Run check50** for CS50’s checks and **Run style50** for formatting. Open **Debug one thing** and paste an error or choose **Use copied output** for a clue.
 3. **Submit.** Select **Open submit50 in terminal**. Review the file list before you confirm. Open **Check my CS50P submission status** and sign in to see the official result.
+
+**Optional practice:** Each problem has a commented, runnable example. Choose **Open runnable example** only if you want to practice a related concept before coding. The filename identifies the problem, such as `indoor_example.py`, and the file stays in `cs50-practice-examples/indoor`, separate from your assignment. Follow its README command in that practice folder. If you made an older practice file, choose whether to open it or create the new commented example; your old file stays unchanged. Return to **Start → Continue coding** for the actual assignment, then use the Test and Submit tabs there.
 
 Choose **I’m stuck** on Start for one clue at a time. Expand **Python String Methods** on Start whenever you need a reference. Search by name or try a word like “spaces.” Open a method to see an example and its result. The README has links to Harvard’s full instructions, related CS50 shorts, and a matching CodeHS lesson where available.
 
