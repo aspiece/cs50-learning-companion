@@ -16,6 +16,18 @@ async function openPracticeExample(vscode,a){
  const target=join(dir,entry.file);
  const isDirty=uri=>(vscode.workspace.textDocuments||[]).some(doc=>doc.isDirty&&String(doc.uri)===String(uri));
  async function exists(uri){try{await fs.stat(uri);return true;}catch(e){if(e.code==='FileNotFound')return false;throw e;}}
+ async function returnInstruction(){
+  // Match the three existing Start primary actions using the current assignment
+  // paths, without creating its folder or opening another editor.
+  try{
+   const assignmentDir=join(workspace,a.slug);
+   if(!await exists(assignmentDir))return 'Return to Start → Create starter files for your assignment.';
+   if(!await exists(join(assignmentDir,a.entryFile)))return 'Return to Start → Inspect assignment folder to find its missing Python file.';
+   return 'Return to Start → Continue coding for your assignment.';
+  }catch{
+   return 'Return to Start and choose the action shown for your assignment.';
+  }
+ }
  let temp;
  try{
   await fs.createDirectory(dir);
@@ -38,7 +50,7 @@ async function openPracticeExample(vscode,a){
      const oldUri=join(dir,oldName);
      await vscode.window.showTextDocument(oldUri,{viewColumn:vscode.ViewColumn.Two,preview:false});
      const oldRun=entry.run.replace(entry.file,oldName);
-     vscode.window.showInformationMessage('Opened '+oldName+' without changing it. In Explorer, right-click cs50-practice-examples/'+a.slug+' and choose Open in Integrated Terminal, then run '+oldRun+'.');
+     vscode.window.showInformationMessage('Opened '+oldName+' without changing it. In Explorer, right-click cs50-practice-examples/'+a.slug+' and choose Open in Integrated Terminal, then run '+oldRun+'. '+await returnInstruction());
      return true;
     }
     if(choice!==createLabel)return false;
@@ -55,7 +67,7 @@ async function openPracticeExample(vscode,a){
    }
   }
   await vscode.window.showTextDocument(target,{viewColumn:vscode.ViewColumn.Two,preview:false});
-  vscode.window.showInformationMessage('Opened '+entry.file+'. In Explorer, right-click cs50-practice-examples/'+a.slug+' and choose Open in Integrated Terminal, then run '+entry.run+'. Return to Start → Continue coding for your assignment. Your assignment is unchanged.');
+  vscode.window.showInformationMessage('Opened '+entry.file+'. In Explorer, right-click cs50-practice-examples/'+a.slug+' and choose Open in Integrated Terminal, then run '+entry.run+'. '+await returnInstruction()+' Your assignment is unchanged.');
   return true;
  }catch(e){
   vscode.window.showWarningMessage('Could not open the practice example: '+String(e.message||e));return false;
