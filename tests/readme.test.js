@@ -72,3 +72,25 @@ test('file-dependent assignments provide concrete Harvard assets',()=>{
   }
  }
 });
+
+test('unit-test assignment guides distinguish required test functions from optional practice',()=>{
+ const counts={test_twttr:1,test_bank:3,test_plates:4,test_fuel:2};
+ for(const [slug,count] of Object.entries(counts)){
+  const guide=guideForCodespace(get('cs50p-5-'+slug));
+  assert.match(guide,new RegExp('Harvard requires at least '+count+' named'));
+  assert.match(guide,/The practice example has one function/);
+ }
+ const fuel=guideForCodespace(get('cs50p-5-test_fuel'));
+ assert.match(fuel,/Test convert\(\) return values and its ValueError\/ZeroDivisionError cases/);
+ assert.match(fuel,/Separately test the strings returned by gauge\(\)/);
+ assert.doesNotMatch(fuel,/exceptions the two functions must raise/);
+});
+test('interactive examples demonstrate EOF safely and the return path stays explicit',()=>{
+ for(const slug of ['taqueria','grocery']){
+  const guide=guideForCodespace(get('cs50p-3-'+slug));
+  assert.match(guide,/except EOFError/);
+  assert.match(guide,/At the final empty prompt, press Ctrl\+D/);
+  assert.match(guide,/\[Ctrl\+D\]/);
+  assert.match(guide,/Start → Continue coding/);
+ }
+});
