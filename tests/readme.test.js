@@ -89,7 +89,11 @@ test('interactive examples demonstrate EOF safely and the return path stays expl
  for(const slug of ['taqueria','grocery']){
   const guide=guideForCodespace(get('cs50p-3-'+slug));
   assert.match(guide,/except EOFError/);
-  assert.match(guide,/At the final empty prompt, press Ctrl\+D/);
+  assert.match(guide,/At the final empty prompt, press Ctrl\+D in Codespaces\/Linux/);
+  assert.match(guide,/Ctrl\+Z then Enter in Windows/);
+  assert.match(guide,/PowerShell alternative:/);
+  const expected=slug==='taqueria'?"@('wood','unknown','screws') | python taqueria_example.py":"@('CAD','unknown','cnc','CAD') | python grocery_example.py";
+  assert.ok(guide.includes(expected));
   assert.match(guide,/\[Ctrl\+D\]/);
   assert.match(guide,/Start → Continue coding/);
  }
