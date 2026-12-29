@@ -192,7 +192,7 @@
   "taqueria": {
     "title": "Material budget",
     "objective": "Read repeated input until EOF, look up a price, skip unknown entries, and track a running total.",
-    "code": "prices = {'wood': 7, 'screws': 3}\ntotal = 0\nwhile True:\n    # Press Ctrl+D at an empty prompt in Codespaces to end the list.\n    try:\n        name = input('Material: ').strip().lower()\n    except EOFError:\n        break\n    # Handle an unknown material without changing the budget.\n    if name not in prices:\n        print('Not stocked')\n        continue\n    total += prices[name]\n    print(f'Budget: {total}')",
+    "code": "prices = {'wood': 7, 'screws': 3}\ntotal = 0\nwhile True:\n    # At an empty prompt, use Ctrl+D in Codespaces/Linux to end input.\n    # On Windows, use Ctrl+Z then Enter at the empty prompt.\n    try:\n        name = input('Material: ').strip().lower()\n    except EOFError:\n        break\n    # Handle an unknown material without changing the budget.\n    if name not in prices:\n        print('Not stocked')\n        continue\n    total += prices[name]\n    print(f'Budget: {total}')",
     "output": "Material: Budget: 7\nMaterial: Not stocked\nMaterial: Budget: 10\nMaterial: ",
     "challenge": "Try a name with extra spaces. Will it affect the total?",
     "file": "taqueria_example.py",
@@ -200,12 +200,13 @@
     "dependency": null,
     "input": "wood\nunknown\nscrews",
     "eof": true,
-    "transcript": "Material: wood\nBudget: 7\nMaterial: unknown\nNot stocked\nMaterial: screws\nBudget: 10\nMaterial: [Ctrl+D]"
+    "transcript": "Material: wood\nBudget: 7\nMaterial: unknown\nNot stocked\nMaterial: screws\nBudget: 10\nMaterial: [Ctrl+D]",
+    "windowsPipe": "@('wood','unknown','screws') | python taqueria_example.py"
   },
   "grocery": {
     "title": "Station tally",
     "objective": "Read input until EOF and count approved station labels in a dictionary, then show sorted results.",
-    "code": "counts = {'cad': 0, 'cnc': 0, 'laser': 0}\nwhile True:\n    # Ctrl+D at an empty prompt ends the list and raises EOFError.\n    try:\n        station = input('Station: ').strip().lower()\n    except EOFError:\n        break\n    # Count only known stations; this also keeps zero-count stations in the report.\n    if station in counts:\n        counts[station] += 1\n    else:\n        print('Unknown station')\n# Sort the keys before displaying the labels and counts.\nfor station in sorted(counts):\n    print(f'{station}: {counts[station]}')",
+    "code": "counts = {'cad': 0, 'cnc': 0, 'laser': 0}\nwhile True:\n    # At an empty prompt, use Ctrl+D in Codespaces/Linux to end input.\n    # On Windows, use Ctrl+Z then Enter at the empty prompt.\n    try:\n        station = input('Station: ').strip().lower()\n    except EOFError:\n        break\n    # Count only known stations; this also keeps zero-count stations in the report.\n    if station in counts:\n        counts[station] += 1\n    else:\n        print('Unknown station')\n# Sort the keys before displaying the labels and counts.\nfor station in sorted(counts):\n    print(f'{station}: {counts[station]}')",
     "output": "Station: Station: Unknown station\nStation: Station: Station: cad: 2\ncnc: 1\nlaser: 0",
     "challenge": "Try a known station with leading spaces and an unknown station.",
     "file": "grocery_example.py",
@@ -213,7 +214,8 @@
     "dependency": null,
     "input": "CAD\nunknown\ncnc\nCAD",
     "eof": true,
-    "transcript": "Station: CAD\nStation: unknown\nUnknown station\nStation: cnc\nStation: CAD\nStation: [Ctrl+D]\ncad: 2\ncnc: 1\nlaser: 0"
+    "transcript": "Station: CAD\nStation: unknown\nUnknown station\nStation: cnc\nStation: CAD\nStation: [Ctrl+D]\ncad: 2\ncnc: 1\nlaser: 0",
+    "windowsPipe": "@('CAD','unknown','cnc','CAD') | python grocery_example.py"
   },
   "outdated": {
     "title": "Measurement labels",
