@@ -23,7 +23,12 @@ test('every generated README contains its own runnable example and remains hash-
    assert.ok(e.transcript,a.id+' needs actual interactive session');
    assert.ok(readme.includes('Sample input'));assert.match(readme,/Expected output \(terminal session\)/);
   }else assert.ok(!e.transcript,a.id+' must not invent typed input');
-  if(e.eof){assert.match(readme,/press Ctrl\+D/);assert.ok(e.transcript.includes('[Ctrl+D]'));}
+  if(e.eof){
+   assert.match(readme,/Ctrl\+D in Codespaces\/Linux/);
+   assert.match(readme,/Ctrl\+Z then Enter in Windows/);
+   assert.ok(e.transcript.includes('[Ctrl+D]'));
+   assert.ok(e.windowsPipe&&readme.includes(e.windowsPipe));
+  }
   assert.ok(isGeneratedGuide(a,readme));
   assert.ok(!isGeneratedGuide(a,readme+'student edit'));
  }
@@ -61,11 +66,14 @@ test('all generated examples can be deliberately opened in separate paths',async
 });
 
 // Simulated filesystem and user choices for an installed older Companion.
-function migrationFixture(a,{oldName,oldText='student practice',dirty=false,includeOld=true,includeNew=false,newDirty=false,choice}={}){
+function migrationFixture(a,{oldName,oldText='student practice',dirty=false,includeOld=true,includeNew=false,newDirty=false,choice,assignmentState='ready'}={}){
  const base='/school/cs50-practice-examples/'+a.slug+'/';
  const oldPath=base+oldName,newPath=base+examples[a.slug].file;
- const assignmentPath='/school/'+a.slug+'/'+a.entryFile;
- const files=new Map([[assignmentPath,'student assignment']]);
+ const assignmentDir='/school/'+a.slug;
+ const assignmentPath=assignmentDir+'/'+a.entryFile;
+ const files=new Map();
+ if(assignmentState!=='absent')files.set(assignmentDir,'directory');
+ if(assignmentState==='ready')files.set(assignmentPath,'student assignment');
  if(includeOld)files.set(oldPath,oldText);
  if(includeNew)files.set(newPath,'student new work');
  const opened=[],messages=[],writes=[],renames=[],deletes=[];
@@ -83,7 +91,7 @@ function migrationFixture(a,{oldName,oldText='student practice',dirty=false,incl
   showInformationMessage:async(message,...options)=>{messages.push({message,options});return options.length?choice:undefined;},
   showWarningMessage:()=>{}
  }};
- return {vscode,files,opened,messages,writes,renames,deletes,oldPath,newPath,assignmentPath};
+ return {vscode,files,opened,messages,writes,renames,deletes,oldPath,newPath,assignmentDir,assignmentPath};
 }
 test('legacy filenames are opened explicitly, never renamed or overwritten',async()=>{
  for(const [id,oldName] of [['cs50p-0-indoor','practice.py'],['cs50p-5-test_fuel','test_practice.py'],['cs50p-7-working','example.py']]){
@@ -127,6 +135,27 @@ test('existing assignment-specific practice file and dirty unsaved target are pr
   assert.equal(f.messages.filter(x=>x.options.length).length,0);
   assert.equal(f.writes.length+f.renames.length+f.deletes.length,0);
  }
+});
+
+test('practice-open notice matches Start primary action without creating assignment files',async()=>{
+ const a=get('cs50p-0-indoor');
+ for(const [assignmentState,button] of [['absent','Create starter files'],['ready','Continue coding'],['missingEntry','Inspect assignment folder']]){
+  const f=migrationFixture(a,{oldName:'practice.py',includeOld:false,assignmentState});
+  assert.equal(await openPracticeExample(f.vscode,a),true);
+  assert.deepEqual(f.opened,[f.newPath]);
+  assert.ok(f.messages.at(-1).message.includes('Start → '+button));
+  assert.equal(f.files.has(f.assignmentDir),assignmentState!=='absent');
+  assert.equal(f.files.has(f.assignmentPath),assignmentState==='ready');
+  if(assignmentState==='ready')assert.equal(f.files.get(f.assignmentPath),'student assignment');
+  assert.ok(f.writes.every(p=>p.startsWith('/school/cs50-practice-examples/indoor/')));
+ }
+});
+test('legacy open also reports the actual assignment action without another tab',async()=>{
+ const a=get('cs50p-0-indoor'),f=migrationFixture(a,{oldName:'practice.py',choice:'Open existing practice.py',assignmentState:'absent'});
+ assert.equal(await openPracticeExample(f.vscode,a),true);
+ assert.deepEqual(f.opened,[f.oldPath]);assert.equal(f.files.get(f.oldPath),'student practice');
+ assert.match(f.messages.at(-1).message,/Start → Create starter files/);
+ assert.ok(!f.files.has(f.assignmentDir));assert.equal(f.writes.length,0);
 });
 
 
