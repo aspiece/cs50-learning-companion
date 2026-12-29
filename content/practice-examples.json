@@ -8,7 +8,8 @@
     "file": "indoor_example.py",
     "run": "python indoor_example.py",
     "dependency": null,
-    "input": "safety gloves"
+    "input": "safety gloves",
+    "transcript": "Supply label: safety gloves\nSAFETY GLOVES"
   },
   "playback": {
     "title": "Room label",
@@ -19,7 +20,8 @@
     "file": "playback_example.py",
     "run": "python playback_example.py",
     "dependency": null,
-    "input": "C-214-West"
+    "input": "C-214-West",
+    "transcript": "Room label: C-214-West\nC/214/West"
   },
   "faces": {
     "title": "Equipment status",
@@ -30,7 +32,8 @@
     "file": "faces_example.py",
     "run": "python faces_example.py",
     "dependency": null,
-    "input": "Lab A [ok], Lab B [hold]"
+    "input": "Lab A [ok], Lab B [hold]",
+    "transcript": "Lab note: Lab A [ok], Lab B [hold]\nLab A ready, Lab B waiting"
   },
   "einstein": {
     "title": "Rectangular poster",
@@ -41,7 +44,8 @@
     "file": "einstein_example.py",
     "run": "python einstein_example.py",
     "dependency": null,
-    "input": "8\n3"
+    "input": "8\n3",
+    "transcript": "Length: 8\nWidth: 3\n24"
   },
   "tip": {
     "title": "Package measurements",
@@ -52,7 +56,8 @@
     "file": "tip_example.py",
     "run": "python tip_example.py",
     "dependency": null,
-    "input": "7.5 kg\nm:2"
+    "input": "7.5 kg\nm:2",
+    "transcript": "Package weight: 7.5 kg\nPackage length: m:2\n7.5 kg, 2.0 m"
   },
   "deep": {
     "title": "Attendance category",
@@ -63,7 +68,8 @@
     "file": "deep_example.py",
     "run": "python deep_example.py",
     "dependency": null,
-    "input": "  EXCUSED "
+    "input": "  EXCUSED ",
+    "transcript": "Attendance status:   EXCUSED \nrecorded"
   },
   "bank": {
     "title": "Workshop priority",
@@ -74,7 +80,8 @@
     "file": "bank_example.py",
     "run": "python bank_example.py",
     "dependency": null,
-    "input": " LAB-A 12 "
+    "input": " LAB-A 12 ",
+    "transcript": "Equipment route:  LAB-A 12 \neast wing"
   },
   "extensions": {
     "title": "Equipment suffixes",
@@ -85,7 +92,8 @@
     "file": "extensions_example.py",
     "run": "python extensions_example.py",
     "dependency": null,
-    "input": "Chair-OLD "
+    "input": "Chair-OLD ",
+    "transcript": "Asset label: Chair-OLD \narchive"
   },
   "interpreter": {
     "title": "Stock transfer command",
@@ -96,7 +104,8 @@
     "file": "interpreter_example.py",
     "run": "python interpreter_example.py",
     "dependency": null,
-    "input": "3 move 4"
+    "input": "3 move 4",
+    "transcript": "Command: 3 move 4\nPosition: 7"
   },
   "meal": {
     "title": "Length units",
@@ -107,7 +116,8 @@
     "file": "meal_example.py",
     "run": "python meal_example.py",
     "dependency": null,
-    "input": "3:6"
+    "input": "3:6",
+    "transcript": "Length in feet:inches: 3:6\nlong"
   },
   "camel": {
     "title": "Mark uppercase letters",
@@ -118,17 +128,20 @@
     "file": "camel_example.py",
     "run": "python camel_example.py",
     "dependency": null,
-    "input": "Ab7Cd"
+    "input": "Ab7Cd",
+    "transcript": "Serial: Ab7Cd\n*Ab7*Cd"
   },
   "coke": {
-    "title": "Load pieces",
-    "objective": "A while loop tracks a running quantity and ignores invalid contributions.",
-    "code": "# Use a fixed sequence of simulated readings to make the example repeatable.\npieces = iter([2, -1, 3, 4])\nloaded = 0\n# Keep looping until the quantity reaches the target.\nwhile loaded < 8:\n    amount = next(pieces)\n    # Only positive readings count toward the running total.\n    if amount > 0:\n        loaded += amount\nprint(f'{loaded} pieces loaded')",
-    "output": "9 pieces loaded",
-    "challenge": "Predict how many iterations happen.",
+    "title": "Load workshop pieces",
+    "objective": "A while loop keeps asking for quantities, tracks a running total, and ignores invalid contributions.",
+    "code": "# Start with an empty load and keep accepting quantities until it reaches the target.\nloaded = 0\nwhile loaded < 8:\n    amount = int(input('Pieces: '))\n    # Only positive quantities count toward the running total.\n    if amount > 0:\n        loaded += amount\nprint(f'{loaded} pieces loaded')",
+    "output": "Pieces: Pieces: Pieces: Pieces: 9 pieces loaded",
+    "challenge": "Predict how many prompts appear if one quantity is zero.",
     "file": "coke_example.py",
     "run": "python coke_example.py",
-    "dependency": null
+    "dependency": null,
+    "input": "2\n-1\n3\n4",
+    "transcript": "Pieces: 2\nPieces: -1\nPieces: 3\nPieces: 4\n9 pieces loaded"
   },
   "twttr": {
     "title": "Serial digits",
@@ -139,7 +152,8 @@
     "file": "twttr_example.py",
     "run": "python twttr_example.py",
     "dependency": null,
-    "input": "Q5-7B"
+    "input": "Q5-7B",
+    "transcript": "Equipment label: Q5-7B\n57"
   },
   "plates": {
     "title": "Shelf code",
@@ -150,7 +164,8 @@
     "file": "plates_example.py",
     "run": "python plates_example.py",
     "dependency": null,
-    "input": "A4B2"
+    "input": "A4B2",
+    "transcript": "Shelf code: A4B2\nTrue"
   },
   "nutrition": {
     "title": "Toolbox lookup",
@@ -161,7 +176,8 @@
     "file": "nutrition_example.py",
     "run": "python nutrition_example.py",
     "dependency": null,
-    "input": " SOCKET "
+    "input": " SOCKET ",
+    "transcript": "Tool:  SOCKET \n12 mm"
   },
   "fuel": {
     "title": "Measurement check",
@@ -175,23 +191,29 @@
   },
   "taqueria": {
     "title": "Material budget",
-    "objective": "Track totals across repeated input, using a dictionary and handling end of input.",
-    "code": "prices = {'wood': 7, 'screws': 3}\n# Use a fixed iterator to simulate a short series of inputs.\norders = iter(['wood', 'unknown', 'screws'])\ntotal = 0\n# Repeat until the simulated inputs are exhausted.\nwhile True:\n    try:\n        name = next(orders).strip().lower()\n    # StopIteration means there are no more values in this iterator.\n    except StopIteration:\n        break\n    # Use the dictionary's fallback to add zero for an unknown item.\n    total += prices.get(name, 0)\n    print(f'Budget: {total}')",
-    "output": "Budget: 7\nBudget: 7\nBudget: 10",
-    "challenge": "Replace the simulated iterator with your own list.",
+    "objective": "Read repeated input until EOF, look up a price, skip unknown entries, and track a running total.",
+    "code": "prices = {'wood': 7, 'screws': 3}\ntotal = 0\nwhile True:\n    # Press Ctrl+D at an empty prompt in Codespaces to end the list.\n    try:\n        name = input('Material: ').strip().lower()\n    except EOFError:\n        break\n    # Handle an unknown material without changing the budget.\n    if name not in prices:\n        print('Not stocked')\n        continue\n    total += prices[name]\n    print(f'Budget: {total}')",
+    "output": "Material: Budget: 7\nMaterial: Not stocked\nMaterial: Budget: 10\nMaterial: ",
+    "challenge": "Try a name with extra spaces. Will it affect the total?",
     "file": "taqueria_example.py",
     "run": "python taqueria_example.py",
-    "dependency": null
+    "dependency": null,
+    "input": "wood\nunknown\nscrews",
+    "eof": true,
+    "transcript": "Material: wood\nBudget: 7\nMaterial: unknown\nNot stocked\nMaterial: screws\nBudget: 10\nMaterial: [Ctrl+D]"
   },
   "grocery": {
     "title": "Station tally",
-    "objective": "Count normalized labels in a dictionary, then display sorted results; catch exhausted input.",
-    "code": "# Use a fixed iterator to supply a repeatable list of labels.\nlabels = iter(['CAD', 'cnc', 'CAD'])\ncounts = {}\nwhile True:\n    try:\n        item = next(labels).strip().upper()\n    # StopIteration signals the end of the simulated input.\n    except StopIteration:\n        break\n    # Increment an existing count or start it at zero.\n    counts[item] = counts.get(item, 0) + 1\n# Sort the keys before displaying the counts.\nfor item in sorted(counts):\n    print(item, counts[item])",
-    "output": "CAD 2\nCNC 1",
-    "challenge": "Try a label with leading spaces.",
+    "objective": "Read input until EOF and count approved station labels in a dictionary, then show sorted results.",
+    "code": "counts = {'cad': 0, 'cnc': 0, 'laser': 0}\nwhile True:\n    # Ctrl+D at an empty prompt ends the list and raises EOFError.\n    try:\n        station = input('Station: ').strip().lower()\n    except EOFError:\n        break\n    # Count only known stations; this also keeps zero-count stations in the report.\n    if station in counts:\n        counts[station] += 1\n    else:\n        print('Unknown station')\n# Sort the keys before displaying the labels and counts.\nfor station in sorted(counts):\n    print(f'{station}: {counts[station]}')",
+    "output": "Station: Station: Unknown station\nStation: Station: Station: cad: 2\ncnc: 1\nlaser: 0",
+    "challenge": "Try a known station with leading spaces and an unknown station.",
     "file": "grocery_example.py",
     "run": "python grocery_example.py",
-    "dependency": null
+    "dependency": null,
+    "input": "CAD\nunknown\ncnc\nCAD",
+    "eof": true,
+    "transcript": "Station: CAD\nStation: unknown\nUnknown station\nStation: cnc\nStation: CAD\nStation: [Ctrl+D]\ncad: 2\ncnc: 1\nlaser: 0"
   },
   "outdated": {
     "title": "Measurement labels",
@@ -224,24 +246,26 @@
     "dependency": "pyfiglet"
   },
   "adieu": {
-    "title": "Subject list",
-    "objective": "Use the inflect package to choose singular or plural; build a list using append.",
-    "code": "import inflect\n# Create the library's word engine.\nwords = inflect.engine()\nlabels = []\n# Build a list of labels, selecting singular or plural for each quantity.\nfor amount in [1, 3]:\n    labels.append(f'{amount} {words.plural(\"tool\", amount)}')\n# Combine the completed labels into one string.\nprint('; '.join(labels))",
-    "output": "1 tool; 3 tools",
-    "challenge": "Try zero tools.",
+    "title": "Workshop tool list",
+    "objective": "Build a list with append, then use inflect's join method to make a natural-language list.",
+    "code": "import inflect\nwords = inflect.engine()\nlabels = []\n# Collect a different set of workshop labels in a list.\nfor name in ['meter', 'saw', 'wrench']:\n    labels.append(name)\n# The library handles how commas and the final 'and' are placed.\nprint(words.join(labels))",
+    "output": "meter, saw, and wrench",
+    "challenge": "Predict how the result changes with only one or two labels.",
     "file": "adieu_example.py",
     "run": "python adieu_example.py",
     "dependency": "inflect"
   },
   "game": {
     "title": "Threshold readings",
-    "objective": "Use random integers, a while loop, validation, and reproducible practice.",
-    "code": "import random\n# Use a seeded generator and fixed readings for repeatable practice.\nrng = random.Random(1)\nreadings = iter(['bad', '3', '8'])\n# Set a threshold for the example.\ntarget = rng.randint(5, 5)\nwhile True:\n    try:\n        reading = int(next(readings))\n    # Reject an invalid reading and continue without stopping.\n    except ValueError:\n        print('invalid reading')\n        continue\n    # Compare the valid reading with the target and stop when it meets the threshold.\n    if reading >= target:\n        print('threshold reached')\n        break\n    print('below threshold')",
-    "output": "invalid reading\nbelow threshold\nthreshold reached",
-    "challenge": "Change the threshold range and readings.",
+    "objective": "Use a reproducible random integer, an interactive while loop, validation, and a threshold comparison.",
+    "code": "import random\n# A seed makes this practice repeatable without removing the random-number concept.\ntarget = random.Random(1).randint(5, 8)\nwhile True:\n    # Ask for a new reading if the user didn't enter a whole number.\n    try:\n        reading = int(input('Reading: '))\n    except ValueError:\n        print('invalid reading')\n        continue\n    # Stop only when the valid reading meets the chosen threshold.\n    if reading >= target:\n        print('threshold reached')\n        break\n    print('below threshold')",
+    "output": "Reading: invalid reading\nReading: below threshold\nReading: threshold reached",
+    "challenge": "Try another seed and predict whether the same readings reach the threshold.",
     "file": "game_example.py",
     "run": "python game_example.py",
-    "dependency": null
+    "dependency": null,
+    "input": "bad\n3\n8",
+    "transcript": "Reading: bad\ninvalid reading\nReading: 3\nbelow threshold\nReading: 8\nthreshold reached"
   },
   "professor": {
     "title": "Equipment difficulty levels",
@@ -354,10 +378,10 @@
   },
   "numb3rs": {
     "title": "Equipment serial pattern",
-    "objective": "fullmatch requires the whole string to fit the pattern.",
-    "code": "# Use a regular expression to describe a structured label.\nimport re\n# fullmatch() requires the pattern to match the entire string.\nprint(bool(re.fullmatch(r'LAB-[A-Z]{2}-[0-9]{3}', 'LAB-XY-204')))",
-    "output": "True",
-    "challenge": "Try a two-digit ending.",
+    "objective": "Use a full regular-expression match for the shape, then check a captured number's allowed range.",
+    "code": "import re\nfor label in ['LAB-42', 'LAB-99', 'LAB-X2']:\n    # Validate the entire shape and capture the numeric part.\n    match = re.fullmatch(r'LAB-([0-9]{2})', label)\n    # A correctly shaped number is not necessarily within the allowed range.\n    if match and 10 <= int(match.group(1)) <= 60:\n        print(label, 'accepted')\n    else:\n        print(label, 'review')",
+    "output": "LAB-42 accepted\nLAB-99 review\nLAB-X2 review",
+    "challenge": "Predict whether LAB-10 and LAB-61 will be accepted.",
     "file": "numb3rs_example.py",
     "run": "python numb3rs_example.py",
     "dependency": null
@@ -374,20 +398,20 @@
   },
   "working": {
     "title": "Parse duration",
-    "objective": "Regex groups extract duration fields, then integer arithmetic combines them.",
-    "code": "import re\n# Capture the numeric hour and minute fields only when the whole text matches.\nmatch = re.fullmatch(r'(\\d+)h (\\d+)m', '2h 15m')\n# Combine the fields into minutes; handle a missing match separately.\nprint(int(match[1])*60 + int(match[2]) if match else 'invalid')",
-    "output": "135",
-    "challenge": "Try a malformed duration.",
+    "objective": "Use regex groups for duration fields; validate the format and range, and raise a ValueError for invalid input.",
+    "code": "import re\ndef minutes(raw):\n    # Accept only the whole duration format and capture its two numeric fields.\n    match = re.fullmatch(r'(\\d+)h (\\d+)m', raw)\n    if not match:\n        raise ValueError('wrong format')\n    hours, minute_count = int(match[1]), int(match[2])\n    # A number that matched the regex can still be outside the allowed range.\n    if minute_count >= 60:\n        raise ValueError('invalid minutes')\n    return hours * 60 + minute_count\n# Try an ordinary duration and two different failures.\nfor sample in ['2h 15m', '2h 70m', 'bad']:\n    try:\n        print(minutes(sample))\n    except ValueError:\n        print('invalid duration')",
+    "output": "135\ninvalid duration\ninvalid duration",
+    "challenge": "Predict what happens for a duration with exactly 59 or 60 minutes.",
     "file": "working_example.py",
     "run": "python working_example.py",
     "dependency": null
   },
   "um": {
     "title": "Extract color tags",
-    "objective": "Groups capture both tag and number; boundaries avoid partial words.",
-    "code": "import re\n# Use an unrelated string containing tagged values.\ntext = 'blue:12 green:4 invalid'\n# The parentheses capture two fields; word boundaries avoid partial matches.\nprint(re.findall(r'\\b([a-z]+):(\\d+)\\b', text))",
-    "output": "[('blue', '12'), ('green', '4')]",
-    "challenge": "Try mixed punctuation before a tag.",
+    "objective": "Capture tag and number with groups; word boundaries and IGNORECASE handle matching independently of letter case.",
+    "code": "import re\n# Use an unrelated input with mixed case and two tagged values.\ntext = 'Blue:12 GREEN:4 invalid'\n# Boundaries prevent partial-word matches; IGNORECASE makes letter case irrelevant.\n# The parentheses capture each tag and its number.\nprint(re.findall(r'\\b([a-z]+):(\\d+)\\b', text, flags=re.IGNORECASE))",
+    "output": "[('Blue', '12'), ('GREEN', '4')]",
+    "challenge": "Try another tag with mixed case and punctuation before it.",
     "file": "um_example.py",
     "run": "python um_example.py",
     "dependency": null
@@ -424,12 +448,12 @@
   },
   "shirtificate": {
     "title": "Original workshop PDF",
-    "objective": "Subclass FPDF, add a page and insert text; use a memory output rather than an assignment file.",
-    "code": "from fpdf import FPDF\n# Use a PDF subclass to define a repeated header.\nclass Agenda(FPDF):\n    def header(self):\n        self.set_font('Helvetica', size=14)\n        self.cell(0, 10, text='Workshop agenda')\n        self.ln()\n# Add a new page, which calls the header method.\npdf = Agenda()\npdf.add_page()\npdf.set_font('Helvetica', size=10)\n# Insert body text using the document's selected font.\npdf.cell(0, 8, text='9 AM - Introduction')\n# Check the PDF bytes in memory without writing any assignment file.\nprint(bytes(pdf.output()).startswith(b'%PDF'))",
+    "objective": "Create a PDF, place a synthetic image and text, then inspect its memory output without creating assignment files.",
+    "code": "from io import BytesIO\nfrom fpdf import FPDF\nfrom PIL import Image\n# A small synthetic color swatch stands in for an image; no external photo is needed.\nbadge = BytesIO()\nImage.new('RGB', (60, 30), 'steelblue').save(badge, format='PNG')\nbadge.seek(0)\n# A direct FPDF object can make a page; a subclass is optional.\npdf = FPDF()\npdf.add_page()\npdf.set_font('Helvetica', size=14)\npdf.cell(0, 10, text='Workshop agenda')\n# Position and scale the image independently of the text.\npdf.image(badge, x=16, y=32, w=28)\n# Check that the output is PDF data, without saving an assignment file.\nprint(bytes(pdf.output()).startswith(b'%PDF'))",
     "output": "True",
-    "challenge": "Add a second agenda item.",
+    "challenge": "Change the image width and position; predict which parts of the page move.",
     "file": "shirtificate_example.py",
     "run": "python shirtificate_example.py",
-    "dependency": "fpdf2"
+    "dependency": "fpdf2 Pillow"
   }
 }
