@@ -29,6 +29,16 @@ jobs:
         run: bash -n scripts/install-in-codespaces.sh scripts/update-in-codespaces.sh
       - name: Run automated tests
         run: npm test
+      - name: Set up Python for practice example checks
+        if: github.event_name == 'pull_request'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute all 41 commented practice examples in isolated folders
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install emoji pyfiglet inflect requests pytest tabulate Pillow validators fpdf2
+          python tests/verify-practice-examples.py
       - name: Build VSIX using the official VS Code packager
         run: npm run package
       - name: Verify VSIX content and filename
