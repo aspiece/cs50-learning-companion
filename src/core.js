@@ -174,10 +174,10 @@ function guideForCodespace(a){
   'cs50p-2-nutrition':'Your teacher has supplied all 20 fruits in the calories dictionary. Write the input, case handling, lookup, and output yourself.',
   'cs50p-8-shirtificate':'A PDF subclass and header override are optional design choices, not requirements.'
  };
- const startHint=a.set<=1?'The starter includes a first action. Find the TODOs and make one small change.':
-  a.set<=3?'Read the TODOs, then plan the loop or condition before writing it.':
-  a.set<=5?'Use the required function signatures and write the core logic yourself.':
-  'Plan the implementation from the official requirements. The starter only provides essential structure.';
+ const startHint=a.set<=1?'The starter includes a first action. TODOs are intentionally unfinished for you to complete. Make one small change.':
+  a.set<=3?'TODOs are intentionally unfinished. Plan the loop or condition before writing it.':
+  a.set<=5?'Keep the required function signatures. The TODOs are for you to complete.':
+  'Plan from the official requirements. The starter provides only essential structure; the unfinished logic is yours.';
  const body=[
   '# '+a.title,'',
   '**CS50P · Problem Set '+a.set+'**  ',
@@ -195,14 +195,15 @@ function guideForCodespace(a){
   ...(setup.length?['**Before you run**','',setup.join('\n\n'),'']:[]),
   '## Practice with a different program','',
   '**'+examples[a.slug].title+'** — '+examples[a.slug].objective,'',
-  'This is an independent practice example, not an answer to the CS50 assignment. Select **Open runnable example** in the Companion, or copy this code into a separate '+code(examples[a.slug].file)+' file outside your assignment folder.','',
+  '**Optional practice:** Choose **Open runnable example** to open '+code(examples[a.slug].file)+' in a separate folder. It is not an assignment answer. To create it yourself, save the code below as that filename in '+code('cs50-practice-examples/'+a.slug)+' at the workspace root. Skip this if you are ready to code.','',
   ...(examples[a.slug].dependency?['Example dependency: '+code('python -m pip install '+examples[a.slug].dependency),'']:[]),
-  'From the workspace root, run '+code('cd cs50-practice-examples/'+a.slug)+' and then '+code(examples[a.slug].run)+'.','',
+  'In Explorer, right-click the practice folder and choose **Open in Integrated Terminal**. Run '+code(examples[a.slug].run)+'.','',
   '\x60\x60\x60python',examples[a.slug].code,'\x60\x60\x60','',
-  ...(examples[a.slug].input!==undefined?['Sample input (type each line and press Enter):','','\x60\x60\x60text',examples[a.slug].input,'\x60\x60\x60','','The example below shows captured output; your terminal may echo what you type and display prompts on separate lines.','']:[]),
-  'Expected output'+(examples[a.slug].file==='test_practice.py'?' (summary; timing varies)':'')+':','',
+  ...(examples[a.slug].input!==undefined?['Sample input (type each line and press Enter):','','\x60\x60\x60text',examples[a.slug].input,'\x60\x60\x60','','The output below shows the program’s printed text and prompts, not the input you type. Your terminal may echo each input on its own line.','']:[]),
+  'Expected output'+(a.set===5?' (summary; timing varies)':'')+':','',
   '\x60\x60\x60text',examples[a.slug].output,'\x60\x60\x60','',
-  '**Predict and modify:** '+examples[a.slug].challenge,'',
+  '**Predict and modify:** Predict the result first. '+examples[a.slug].challenge,'',
+  '**Return to your assignment:** Choose **Start → Continue coding**, then use **Test → Run Python** (or **Run pytest**). Never submit a practice file.','',
   '## Test your program','',
   ...bullet(tests),
   ...(testFile?[
@@ -216,6 +217,7 @@ function guideForCodespace(a){
   '- [Harvard’s full problem page]('+a.url+') — official instructions, any provided hints, and demo.',
   '- Choose **I’m stuck** in the Companion for a clue about this problem.','',
   '## Check and submit','',
+  'These commands are for the assignment folder '+code(a.slug)+', not the separate practice folder.',
   'Run: '+code(run)+'.',
   ...(testCommand?['Run your tests: '+code(testCommand)+'.']:[]),
   'Check: '+code(check)+'.',
