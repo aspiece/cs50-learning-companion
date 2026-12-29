@@ -201,8 +201,9 @@ function guideForCodespace(a){
   'In Explorer, right-click the practice folder and choose **Open in Integrated Terminal**. Run '+code(examples[a.slug].run)+'.','',
   '\x60\x60\x60python',examples[a.slug].code,'\x60\x60\x60','',
   ...(examples[a.slug].transcript?[
-   'Expected output (terminal session): Sample input is shown after each prompt. Type it, then press Enter.'+(examples[a.slug].eof?' At the final empty prompt, press Ctrl+D; do not type “[Ctrl+D]”.':''),'',
-   '\x60\x60\x60text',examples[a.slug].transcript,'\x60\x60\x60',''
+   'Expected output (terminal session): Sample input is shown after each prompt. Type it, then press Enter.'+(examples[a.slug].eof?' At the final empty prompt, press Ctrl+D in Codespaces/Linux, or Ctrl+Z then Enter in Windows. Do not type “[Ctrl+D]”.':''),'',
+   '\x60\x60\x60text',examples[a.slug].transcript,'\x60\x60\x60','',
+   ...(examples[a.slug].windowsPipe?['PowerShell alternative: '+code(examples[a.slug].windowsPipe)+'.','']:[])
   ]:[
    'Expected output'+(a.set===5?' (summary; timing varies)':'')+':','',
    '\x60\x60\x60text',examples[a.slug].output,'\x60\x60\x60',''
