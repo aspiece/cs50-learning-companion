@@ -18,8 +18,12 @@ test('every generated README contains its own runnable example and remains hash-
   assert.match(readme,/Open in Integrated Terminal/);
   assert.match(readme,/Start → Continue coding/);
   assert.match(readme,/not the separate practice folder/);
-  assert.ok(readme.includes(e.code)&&readme.includes(e.output)&&readme.includes(e.run),a.id);
-  if(e.input!==undefined){assert.ok(readme.includes('Sample input'));assert.ok(readme.includes(e.input));}
+  assert.ok(readme.includes(e.code)&&readme.includes(e.transcript||e.output)&&readme.includes(e.run),a.id);
+  if(e.input!==undefined){
+   assert.ok(e.transcript,a.id+' needs actual interactive session');
+   assert.ok(readme.includes('Sample input'));assert.match(readme,/Expected output \(terminal session\)/);
+  }else assert.ok(!e.transcript,a.id+' must not invent typed input');
+  if(e.eof){assert.match(readme,/press Ctrl\+D/);assert.ok(e.transcript.includes('[Ctrl+D]'));}
   assert.ok(isGeneratedGuide(a,readme));
   assert.ok(!isGeneratedGuide(a,readme+'student edit'));
  }
@@ -133,7 +137,7 @@ test('late filesystem results cannot post stale assignment state',async()=>{
  const posted=[];let release;
  const first=new Promise(resolve=>{release=resolve;});
  const refresh=Function('get','teachingGuide','root','join','exists','assignmentCommands','coachClues','list','version','return ({'+source.slice(start,end)+'}).refresh')(
-  get,()=>({}),()=>'/school',path.join,p=>p.endsWith('/indoor')?first:Promise.resolve(false),()=>({}),()=>[],list,'0.9.9');
+  get,()=>({}),()=>'/school',path.join,p=>p.endsWith('/indoor')?first:Promise.resolve(false),()=>({}),()=>[],list,require('../package.json').version);
  const companion={id:'cs50p-0-indoor',view:{webview:{postMessage:async msg=>posted.push(msg)}}};
  const old=refresh.call(companion);
  companion.id='cs50p-2-coke';
