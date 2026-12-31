@@ -7,6 +7,7 @@ const {list,get,submissionPath,safeAssignment,guideForCodespace,isGeneratedGuide
 const {explainTerminalError}=require('./debugging');
 const {coachClues}=require('./coach-model');
 const updater=require('./updater');
+const {openPracticeExample}=require('./practice-example');
 const utf=s=>Buffer.from(s,'utf8');
 const shellQuote=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
 function root(){return vscode.workspace.workspaceFolders?.[0]?.uri;}
@@ -38,14 +39,15 @@ async function openFormattedMarkdown(uri,viewColumn=vscode.ViewColumn.One){
  }
 }
 async function openStarterFiles(a){
+ const stillSelected=typeof arguments[1]==='function'?arguments[1]:()=>true;
  const directory=root()?join(root(),a.slug):null;
- if(!directory||!await exists(directory))return false;
+ if(!directory||!await exists(directory)||!stillSelected())return false;
  const guide=join(directory,'README.md');
  const script=join(directory,a.entryFile);
  // Place the instructions on the left, and the student's Python file on the right.
  // In tests assignments, entryFile is the student test file; the source file is also accessible in Explorer.
- if(await exists(guide))await openFormattedMarkdown(guide,vscode.ViewColumn.One);
- if(await exists(script))await vscode.window.showTextDocument(script,{viewColumn:vscode.ViewColumn.Two,preview:false});
+ if(await exists(guide)&&stillSelected())await openFormattedMarkdown(guide,vscode.ViewColumn.One);
+ if(await exists(script)&&stillSelected())await vscode.window.showTextDocument(script,{viewColumn:vscode.ViewColumn.Two,preview:false});
  return true;
 }
 function hasUnsavedGuide(uri){
@@ -264,6 +266,7 @@ class Companion {
  }
  async refresh(){
   if(!this.view)return;
+  const revision=this.refreshRevision=(this.refreshRevision||0)+1;
   const a=get(this.id);
   const learning=teachingGuide(a);
   const directory=root()?join(root(),a.slug):null;
@@ -277,6 +280,7 @@ class Companion {
     coding:coachClues(a,learning,'coding'),
     debug:coachClues(a,learning,'debug')
   }};
+  if(revision!==this.refreshRevision||a.id!==this.id||!this.view)return;
   await this.view.webview.postMessage({type:'state',version,options:list().map(x=>({id:x.id,title:x.title,slug:x.slug,set:x.set})),assignment:{id:a.id,title:a.title,slug:a.slug,set:a.set,entryFile:a.entryFile,description:a.description},folderExists,guideExists,entryExists,commands,testExists,coach});
  }
  async term(a,kind){
@@ -330,14 +334,24 @@ class Companion {
    }
    if(m.type==='select'){
     if(!list().some(a=>a.id===m.id))return;
-    this.id=m.id;await this.ctx.workspaceState.update('selectedAssignment',this.id);await this.refresh();
-    if(root()&&await exists(join(root(),get(this.id).slug)))await openStarterFiles(get(this.id));
+    this.id=m.id;
+    const selection=this.selectionRevision=(this.selectionRevision||0)+1;
+    const selected=get(m.id),stillSelected=()=>this.id===m.id&&this.selectionRevision===selection;
+    await this.ctx.workspaceState.update('selectedAssignment',selected.id);
+    if(!stillSelected())return;
+    await this.refresh();
+    if(stillSelected()&&root())await openStarterFiles(selected,stillSelected);
     return;
    }
    const a=get(this.id);
    switch(m.type){
     case 'create':await createStarter(a);await this.refresh();break;
     case 'reloadStarter':await reloadStarter(a);await this.refresh();break;
+    case 'openPracticeExample':{
+     if(!list().some(item=>item.id===m.assignmentId))return;
+     const practiceAssignment=get(m.assignmentId);
+     await openPracticeExample(vscode,practiceAssignment);break;
+    }
     case 'openFiles':await openStarterFiles(a);break;
     case 'cs50Status':{
      await vscode.env.openExternal(vscode.Uri.parse(CS50_GRADEBOOK));break;

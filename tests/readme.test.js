@@ -5,6 +5,7 @@ const {list,get,guideForCodespace,submissionPath}=require('../src/core');
 
 const HEADINGS=[
  '## The problem',
+ '## Practice with a different program',
  '## Test your program',
  '## Need help? (optional)',
  '## Check and submit'
@@ -17,7 +18,10 @@ test('all 41 generated READMEs show the problem, testing, optional learning and 
   const a=get(item.id),readme=guideForCodespace(a);
   assert.deepEqual(readme.match(/^## .+$/gm),HEADINGS,item.id+' has the wrong sections');
   const wordCount=readme.trim().split(/\s+/).length;
-  assert.ok(wordCount<=550,item.id+' README has '+wordCount+' words');
+  assert.ok(wordCount<=850,item.id+' README has '+wordCount+' words');
+  assert.match(readme,/Open runnable example/);
+  assert.match(readme,/```python\n[\s\S]+?\n```/);
+  assert.match(readme,/Expected output/);
   assert.ok(readme.includes(a.url),item.id+' needs Harvard link');
   assert.match(readme,/CS50P submission status\]\(https:\/\/cs50\.me\/cs50p\)/,item.id+' needs official gradebook');
   assert.match(readme,/CS50P license \(CC BY-NC-SA 4\.0\)/,item.id+' needs Harvard attribution');
@@ -66,5 +70,31 @@ test('file-dependent assignments provide concrete Harvard assets',()=>{
    assert.ok(guide.includes(file.name),id+' needs file '+file.name);
    assert.ok(guide.includes(file.url),id+' needs download link for '+file.name);
   }
+ }
+});
+
+test('unit-test assignment guides distinguish required test functions from optional practice',()=>{
+ const counts={test_twttr:1,test_bank:3,test_plates:4,test_fuel:2};
+ for(const [slug,count] of Object.entries(counts)){
+  const guide=guideForCodespace(get('cs50p-5-'+slug));
+  assert.match(guide,new RegExp('Harvard requires at least '+count+' named'));
+  assert.match(guide,/The practice example has one function/);
+ }
+ const fuel=guideForCodespace(get('cs50p-5-test_fuel'));
+ assert.match(fuel,/Test convert\(\) return values and its ValueError\/ZeroDivisionError cases/);
+ assert.match(fuel,/Separately test the strings returned by gauge\(\)/);
+ assert.doesNotMatch(fuel,/exceptions the two functions must raise/);
+});
+test('interactive examples demonstrate EOF safely and the return path stays explicit',()=>{
+ for(const slug of ['taqueria','grocery']){
+  const guide=guideForCodespace(get('cs50p-3-'+slug));
+  assert.match(guide,/except EOFError/);
+  assert.match(guide,/At the final empty prompt, press Ctrl\+D in Codespaces\/Linux/);
+  assert.match(guide,/Ctrl\+Z then Enter in Windows/);
+  assert.match(guide,/PowerShell alternative:/);
+  const expected=slug==='taqueria'?"@('wood','unknown','screws') | python taqueria_example.py":"@('CAD','unknown','cnc','CAD') | python grocery_example.py";
+  assert.ok(guide.includes(expected));
+  assert.match(guide,/\[Ctrl\+D\]/);
+  assert.match(guide,/Start → Continue coding/);
  }
 });

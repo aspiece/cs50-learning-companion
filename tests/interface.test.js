@@ -75,7 +75,8 @@ test('assignment selection and first sidebar opening automatically show the form
  assert.match(source,/if\(m\.type==='ready'\)/);
  assert.match(source,/this\.initialPreviewOpened=true/);
  assert.match(source,/if\(root\(\)&&await exists\(join\(root\(\),selected\.slug\)\)\)await openStarterFiles\(selected\)/);
- assert.match(source,/if\(root\(\)&&await exists\(join\(root\(\),get\(this\.id\)\.slug\)\)\)await openStarterFiles\(get\(this\.id\)\)/);
+ assert.match(source,/if\(stillSelected\(\)&&root\(\)\)await openStarterFiles\(selected,stillSelected\)/);
+ assert.match(source,/const selected=get\(m\.id\),stillSelected=/);
  assert.match(source,/await openFormattedMarkdown\(guide,vscode\.ViewColumn\.One\)/);
  assert.match(source,/await vscode\.window\.showTextDocument\(script,\{viewColumn:vscode\.ViewColumn\.Two/);
 });
