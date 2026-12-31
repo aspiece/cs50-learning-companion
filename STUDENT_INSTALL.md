@@ -41,9 +41,9 @@ You should see version **0.9.7** or a newer version.
 
 1. **Start.** Choose a CS50P problem and select **Create starter files** or **Continue coding**. Read the README on the left and write your code on the right. If Harvard lists required files, put them in the assignment folder.
 2. **Test.** Run your assignment and compare its output with the test ideas in your README’s **Test your program** section. Use **Run check50** for CS50’s checks and **Run style50** for formatting. Open **Debug one thing** and paste an error or choose **Use copied output** for a clue.
-3. **Submit.** Select **Open submit50 in terminal**. Review the file list before you confirm. Open **Check my CS50P submission status** and sign in to see the official result.
+3. **Submit.** Select **Open submit50 in terminal**. The private staging step lists only Harvard's required files; unexpected or unsafe items stop the command, so ask your teacher how to relocate private practice files without deleting work. Review the file list before you confirm. Open **Check my CS50P submission status** and sign in to see the official result.
 
-**Optional practice:** Each problem has a commented, runnable example. Choose **Open runnable example** only if you want to practice a related concept before coding. The filename identifies the problem, such as `indoor_example.py`, and the file stays in `cs50-practice-examples/indoor`, separate from your assignment. Follow its README command in that practice folder. If you made an older practice file, choose whether to open it or create the new commented example; your old file stays unchanged. Return to **Start → Continue coding** for the actual assignment, then use the Test and Submit tabs there.
+**Optional practice:** Each problem has a commented, runnable example. Choose **Open runnable example** only if you want to practice a related concept before coding. The filename identifies the problem, such as `indoor_example.py`, and the file stays in `cs50-practice-examples/indoor`, separate from your assignment. In Explorer, right-click that practice folder and select **Open in Integrated Terminal**, then run the command shown in the Companion notification. If you made an older practice file, choose whether to open it or create the new commented example; your old file stays unchanged. Return to **Start** and choose the action shown for your assignment: **Create starter files**, **Inspect assignment folder**, or **Continue coding**. Use the Test and Submit tabs in the actual assignment folder.
 
 Choose **I’m stuck** on Start for one clue at a time. Expand **Python String Methods** on Start whenever you need a reference. Search by name or try a word like “spaces.” Open a method to see an example and its result. The README has links to Harvard’s full instructions, related CS50 shorts, and a matching CodeHS lesson where available.
 
@@ -71,11 +71,11 @@ After installing version **0.9.7** or newer, opening the Companion automatically
 
 1. Open your CS50 Codespace and select the **GCI** icon.
 2. At the bottom of the companion sidebar, look for **Check for updates**.
-3. If a newer version is available, select **Install update** when prompted.
-4. When the extension finishes installing, choose **Reload now**.
+3. The Companion downloads, verifies, and installs a newer classroom release automatically when one is available. If you use **Check for updates** manually, choose **Install update** to confirm that manual installation.
+4. Save your work, then choose **Reload now** or **Later** when the extension finishes installing.
 
-The Companion checks for newer versions when its sidebar opens and automatically installs verified newer classroom versions. It asks before reloading Codespaces, and never overwrites your Python files. The update comes from the official GCI companion GitHub release and is checked for download errors. Your Python assignments and Learning Journal files are not replaced.
+The Companion checks for newer versions when its sidebar opens and automatically installs verified newer classroom versions. It asks before reloading Codespaces, and never overwrites your Python files. The update comes from the official GCI companion GitHub release and is verified against its SHA-256 checksum before installation. Your Python assignments and Learning Journal files are not replaced.
 
-If you are still using **v0.6.2 or earlier**, the built-in update button is not available yet. Run the one-line installation command from Step 2 one more time to upgrade to v0.7.0. After that, use the sidebar for future updates.
+If you are still using **v0.6.2 or earlier**, the built-in update button is not available yet. Run the one-line installation command from Step 2 one more time to upgrade to the current classroom release. After that, use the sidebar for future updates.
 
 If the built-in installation cannot run on your Codespace, the companion will show where it saved the verified VSIX file and explain how to install it using **Extensions → … → Install from VSIX**.

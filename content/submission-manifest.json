@@ -1,0 +1,368 @@
+{
+  "source": "https://github.com/cs50/problems/tree/2022/python",
+  "reviewed": "2026-12-31",
+  "problems": {
+    "cs50/problems/2022/python/indoor": {
+      "required": [
+        "indoor.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "156d19c1b29f545a98880f9b64400c269261e410",
+      "official_problem": "https://cs50.harvard.edu/python/psets/0/indoor/"
+    },
+    "cs50/problems/2022/python/playback": {
+      "required": [
+        "playback.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "74a9a8e309f5f20080f4e0792bc1449a5399929a",
+      "official_problem": "https://cs50.harvard.edu/python/psets/0/playback/"
+    },
+    "cs50/problems/2022/python/faces": {
+      "required": [
+        "faces.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "ef04d81e929cf74d3a789b6b50450b3910bf7e91",
+      "official_problem": "https://cs50.harvard.edu/python/psets/0/faces/"
+    },
+    "cs50/problems/2022/python/einstein": {
+      "required": [
+        "einstein.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "0ba18550132b392102c8f93bb2d03581ebc9e474",
+      "official_problem": "https://cs50.harvard.edu/python/psets/0/einstein/"
+    },
+    "cs50/problems/2022/python/tip": {
+      "required": [
+        "tip.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "6ae89e1eb1dc8bf90a56fbaeb6a09301c0d1a7b4",
+      "official_problem": "https://cs50.harvard.edu/python/psets/0/tip/"
+    },
+    "cs50/problems/2022/python/deep": {
+      "required": [
+        "deep.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "2a7a47950043a5b6e03897517c1af0d3aee581d7",
+      "official_problem": "https://cs50.harvard.edu/python/psets/1/deep/"
+    },
+    "cs50/problems/2022/python/bank": {
+      "required": [
+        "bank.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "6586303abdf466766e63c08b12138ebd88c374de",
+      "official_problem": "https://cs50.harvard.edu/python/psets/1/bank/"
+    },
+    "cs50/problems/2022/python/extensions": {
+      "required": [
+        "extensions.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "c863aff7ad2a8e0d17f8492347f3df26c95f6ff4",
+      "official_problem": "https://cs50.harvard.edu/python/psets/1/extensions/"
+    },
+    "cs50/problems/2022/python/interpreter": {
+      "required": [
+        "interpreter.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "191ccf66b6bb8a0599459cb23475208c43a285df",
+      "official_problem": "https://cs50.harvard.edu/python/psets/1/interpreter/"
+    },
+    "cs50/problems/2022/python/meal": {
+      "required": [
+        "meal.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "16a97a3ee202535875b63e04dae5605013210efd",
+      "official_problem": "https://cs50.harvard.edu/python/psets/1/meal/"
+    },
+    "cs50/problems/2022/python/camel": {
+      "required": [
+        "camel.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "f0f53f842061a4207c25678f0cf0208120c37ce8",
+      "official_problem": "https://cs50.harvard.edu/python/psets/2/camel/"
+    },
+    "cs50/problems/2022/python/coke": {
+      "required": [
+        "coke.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "0ba34121edd93a058e96db5cd81feb07ae80495d",
+      "official_problem": "https://cs50.harvard.edu/python/psets/2/coke/"
+    },
+    "cs50/problems/2022/python/twttr": {
+      "required": [
+        "twttr.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "40c86388cf71d3703acaf7a8947f2b25f64a877f",
+      "official_problem": "https://cs50.harvard.edu/python/psets/2/twttr/"
+    },
+    "cs50/problems/2022/python/plates": {
+      "required": [
+        "plates.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "7250740434a929af9f956d89447d1627e299ae67",
+      "official_problem": "https://cs50.harvard.edu/python/psets/2/plates/"
+    },
+    "cs50/problems/2022/python/nutrition": {
+      "required": [
+        "nutrition.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "0619de4f446bd19ce871265490d430a3e3ba5af4",
+      "official_problem": "https://cs50.harvard.edu/python/psets/2/nutrition/"
+    },
+    "cs50/problems/2022/python/fuel": {
+      "required": [
+        "fuel.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "6b58abf8dd1373250045b28b42ec743f3400ab65",
+      "official_problem": "https://cs50.harvard.edu/python/psets/3/fuel/"
+    },
+    "cs50/problems/2022/python/taqueria": {
+      "required": [
+        "taqueria.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "f08f3343ab6012f8012fb0aa888e9e75a1fc4a1d",
+      "official_problem": "https://cs50.harvard.edu/python/psets/3/taqueria/"
+    },
+    "cs50/problems/2022/python/grocery": {
+      "required": [
+        "grocery.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "3a25379ec28ec57d2cfbb0cd18a83fc7a72039d1",
+      "official_problem": "https://cs50.harvard.edu/python/psets/3/grocery/"
+    },
+    "cs50/problems/2022/python/outdated": {
+      "required": [
+        "outdated.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "610c5bc4c6ed6732cc5b353a380d74114bca75de",
+      "official_problem": "https://cs50.harvard.edu/python/psets/3/outdated/"
+    },
+    "cs50/problems/2022/python/emojize": {
+      "required": [
+        "emojize.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "51c423af0f92ea9e1a6bf030f73f0677b2f5038e",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/emojize/"
+    },
+    "cs50/problems/2022/python/figlet": {
+      "required": [
+        "figlet.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "9b50ba7b77ce023e71bcc8e17b5436e925584b6d",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/figlet/"
+    },
+    "cs50/problems/2022/python/adieu": {
+      "required": [
+        "adieu.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "5b27e6ffcda0d404a2eef4224161f0474d219c70",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/adieu/"
+    },
+    "cs50/problems/2022/python/game": {
+      "required": [
+        "game.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "743d3c69c5a90f1e601a64e6194252e3fb592fea",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/game/"
+    },
+    "cs50/problems/2022/python/professor": {
+      "required": [
+        "professor.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "278aa5670fbbca4e5250e0ac2ac6860df6fb4e05",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/professor/"
+    },
+    "cs50/problems/2022/python/bitcoin": {
+      "required": [
+        "bitcoin.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "db90373baa6eef50186a63d9330a486c0c112e70",
+      "official_problem": "https://cs50.harvard.edu/python/psets/4/bitcoin/"
+    },
+    "cs50/problems/2022/python/tests/twttr": {
+      "required": [
+        "test_twttr.py"
+      ],
+      "local_only": [
+        "twttr.py"
+      ],
+      "evidence_blob": "17cf8a79068123fc7e80d277770b761adce325bb",
+      "official_problem": "https://cs50.harvard.edu/python/psets/5/test_twttr/"
+    },
+    "cs50/problems/2022/python/tests/bank": {
+      "required": [
+        "test_bank.py"
+      ],
+      "local_only": [
+        "bank.py"
+      ],
+      "evidence_blob": "352b08b2331cdad18329efb42572f3f2dfe3ca7d",
+      "official_problem": "https://cs50.harvard.edu/python/psets/5/test_bank/"
+    },
+    "cs50/problems/2022/python/tests/plates": {
+      "required": [
+        "test_plates.py"
+      ],
+      "local_only": [
+        "plates.py"
+      ],
+      "evidence_blob": "b8d5f09b1cbeb28c8e2efeb187623e8bcd899dc6",
+      "official_problem": "https://cs50.harvard.edu/python/psets/5/test_plates/"
+    },
+    "cs50/problems/2022/python/tests/fuel": {
+      "required": [
+        "test_fuel.py"
+      ],
+      "local_only": [
+        "fuel.py"
+      ],
+      "evidence_blob": "b888c3603c489928946be8b158d083e799d0e845",
+      "official_problem": "https://cs50.harvard.edu/python/psets/5/test_fuel/"
+    },
+    "cs50/problems/2022/python/lines": {
+      "required": [
+        "lines.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "9e4adc3470f0000a7d65a4882d6ed49f75b603dc",
+      "official_problem": "https://cs50.harvard.edu/python/psets/6/lines/"
+    },
+    "cs50/problems/2022/python/pizza": {
+      "required": [
+        "pizza.py"
+      ],
+      "local_only": [
+        "regular.csv",
+        "sicilian.csv"
+      ],
+      "evidence_blob": "153cd8a54466086a41ca957021cd326be0f34c90",
+      "official_problem": "https://cs50.harvard.edu/python/psets/6/pizza/"
+    },
+    "cs50/problems/2022/python/scourgify": {
+      "required": [
+        "scourgify.py"
+      ],
+      "local_only": [
+        "before.csv",
+        "after.csv",
+        "1.csv",
+        "2.csv",
+        "3.csv"
+      ],
+      "evidence_blob": "ffd37df981cc25e3e8ea9855e264d1cbf0846863",
+      "official_problem": "https://cs50.harvard.edu/python/psets/6/scourgify/"
+    },
+    "cs50/problems/2022/python/shirt": {
+      "required": [
+        "shirt.py"
+      ],
+      "local_only": [
+        "shirt.png",
+        "muppets.zip",
+        "before1.jpg",
+        "before2.jpg",
+        "before3.jpg",
+        "after1.jpg",
+        "after2.jpg",
+        "after3.jpg"
+      ],
+      "evidence_blob": "365a73be031722b6b6a40e7ed6c99c493eb4707f",
+      "official_problem": "https://cs50.harvard.edu/python/psets/6/shirt/"
+    },
+    "cs50/problems/2022/python/numb3rs": {
+      "required": [
+        "numb3rs.py",
+        "test_numb3rs.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "8336dffc9744eed008adfdb9f1febd169c1bfb4f",
+      "official_problem": "https://cs50.harvard.edu/python/psets/7/numb3rs/"
+    },
+    "cs50/problems/2022/python/watch": {
+      "required": [
+        "watch.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "c3e2c1d4dbd0a6008ccf5767c9c4713e95775e19",
+      "official_problem": "https://cs50.harvard.edu/python/psets/7/watch/"
+    },
+    "cs50/problems/2022/python/working": {
+      "required": [
+        "working.py",
+        "test_working.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "e23ea8987c5b3d961065a4ffe797f5d04b885398",
+      "official_problem": "https://cs50.harvard.edu/python/psets/7/working/"
+    },
+    "cs50/problems/2022/python/um": {
+      "required": [
+        "um.py",
+        "test_um.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "bbccbeffa894df29f335ee9d39e1f4cd52883add",
+      "official_problem": "https://cs50.harvard.edu/python/psets/7/um/"
+    },
+    "cs50/problems/2022/python/response": {
+      "required": [
+        "response.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "437dc774f48f4b943e4c00e959c0513eccf510e4",
+      "official_problem": "https://cs50.harvard.edu/python/psets/7/response/"
+    },
+    "cs50/problems/2022/python/seasons": {
+      "required": [
+        "seasons.py",
+        "test_seasons.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "4ab28af27363db269acf77bcb479548ba73d88e3",
+      "official_problem": "https://cs50.harvard.edu/python/psets/8/seasons/"
+    },
+    "cs50/problems/2022/python/jar": {
+      "required": [
+        "jar.py",
+        "test_jar.py"
+      ],
+      "local_only": [],
+      "evidence_blob": "6efc58a2b9ed29331cb98d184df35e5a64779f7f",
+      "official_problem": "https://cs50.harvard.edu/python/psets/8/jar/"
+    },
+    "cs50/problems/2022/python/shirtificate": {
+      "required": [
+        "shirtificate.py"
+      ],
+      "local_only": [
+        "shirtificate.png",
+        "shirtificate.pdf"
+      ],
+      "evidence_blob": "beaa5eb07759271c600c99eb3ddf4514061795d4",
+      "official_problem": "https://cs50.harvard.edu/python/psets/8/shirtificate/"
+    }
+  }
+}

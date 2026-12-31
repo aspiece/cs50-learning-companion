@@ -412,7 +412,7 @@ class Companion {
     }
 
     case 'submit':{
-      const ok=await vscode.window.showWarningMessage('Submit your own work to CS50? The extension will use a temporary copy without the Learning Journal or generated README. Check the file list CS50 shows before you confirm.',{modal:true},'Run submit50');
+      const ok=await vscode.window.showWarningMessage('Submit your own work to CS50? The extension will stage only the reviewed required files and stop if unexpected items are present. Check the file list CS50 shows before you confirm.',{modal:true},'Run submit50');
       if(ok==='Run submit50')await this.term(a,'submit');
       break;
     }
